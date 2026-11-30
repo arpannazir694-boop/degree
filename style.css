@@ -888,7 +888,8 @@ button.nav-link:focus-visible {
 }
 
 .has-dropdown:hover .nav-chevron,
-.has-dropdown:focus-within .nav-chevron {
+.has-dropdown:focus-within .nav-chevron,
+.has-dropdown.dropdown-open .nav-chevron {
   transform: rotate(180deg);
   opacity: 1;
 }
@@ -927,7 +928,8 @@ button.nav-link:focus-visible {
 }
 
 .has-dropdown:hover .nav-dropdown-menu,
-.has-dropdown:focus-within .nav-dropdown-menu {
+.has-dropdown:focus-within .nav-dropdown-menu,
+.has-dropdown.dropdown-open .nav-dropdown-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -13567,511 +13569,12 @@ body.contact-page-minimal {
     padding: 3.5rem 0 4.5rem;
   }
 }
-/* ==========================================================================
-   GLOBAL MOBILE UI & OVERLAY POLISH (STEP 3 - VIEWPORTS <= 768px)
-   Leaves desktop (> 768px) completely intact
-   ========================================================================== */
+
 body:has(.mobile-nav-overlay.active, .cart-drawer-overlay.active, .wishlist-drawer-overlay.active, .side-filter-overlay.active, .search-modal-overlay.active, .login-modal-overlay.active, .collection-detail-modal.active, .modal-overlay.active, .review-modal-overlay.active, .personal-details-overlay.active, .location-picker-overlay.active) .floating-whatsapp {
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-@media (max-width: 768px) {
-  /* Announcement bar: wrap cleanly instead of clipping text mid-word */
-  .announcement-bar {
-    padding: 0.45rem 0.75rem !important;
-  }
-  .announcement-message-slider {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 20px;
-    overflow: visible !important;
-    display: grid;
-    align-items: center;
-  }
-  .announcement-message {
-    position: relative !important;
-    grid-area: 1 / 1;
-    white-space: normal !important;
-    line-height: 1.35;
-    font-size: 0.62rem !important;
-    letter-spacing: 0.03em !important;
-    padding: 1px 4px;
-  }
-  .announcement-message span {
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: unset !important;
-  }
-
-  /* Header spacing and non-overlapping icon count badges */
-  .header-container,
-  .site-header.scrolled .header-container {
-    height: 58px !important;
-    min-height: 58px !important;
-    max-height: 58px !important;
-    padding: 0 0.85rem !important;
-    gap: 0.25rem !important;
-  }
-  .hamburger-btn {
-    width: 34px !important;
-    height: 34px !important;
-    flex-shrink: 0;
-  }
-  .header-actions {
-    gap: 4px !important;
-  }
-  .action-btn {
-    width: 32px !important;
-    height: 32px !important;
-    overflow: visible !important;
-  }
-  .cart-count-badge {
-    top: -2px !important;
-    right: -2px !important;
-    min-width: 15px !important;
-    width: auto !important;
-    height: 15px !important;
-    padding: 0 3.5px !important;
-    font-size: 0.56rem !important;
-    line-height: 13px !important;
-    border: 1.5px solid #ffffff;
-  }
-
-  /* Fast crisp scroll reveals on mobile touchscreens (no slow fade/blur lag) */
-  .degree-reveal-ready .reveal-display-title {
-    filter: none !important;
-    transform: translateY(14px);
-  }
-  .degree-reveal-ready .reveal-display-title.is-revealed,
-  .degree-reveal-ready .reveal-eyebrow.is-revealed,
-  .degree-reveal-ready .reveal-fade-up.is-revealed,
-  .degree-reveal-ready .reveal-slide-left.is-revealed,
-  .degree-reveal-ready .reveal-slide-right.is-revealed,
-  .degree-reveal-ready .reveal-card.is-revealed,
-  .degree-reveal-ready .reveal-bloom.is-revealed {
-    transition-duration: 0.35s !important;
-    transition-delay: 0s !important;
-  }
-  .degree-reveal-ready .reveal-card.is-revealed {
-    transition-delay: calc(var(--reveal-index, 0) * 0.04s) !important;
-  }
-  .degree-reveal-ready .is-revealed .title-word-drop,
-  .degree-reveal-ready .is-revealed .newsletter-word-drop {
-    animation-duration: 0.36s !important;
-  }
-  .degree-reveal-ready .is-revealed .title-word-drop.word-1,
-  .degree-reveal-ready .is-revealed .newsletter-word-drop.word-1 { animation-delay: 0.02s !important; }
-  .degree-reveal-ready .is-revealed .title-word-drop.word-2,
-  .degree-reveal-ready .is-revealed .newsletter-word-drop.word-2 { animation-delay: 0.06s !important; }
-  .degree-reveal-ready .is-revealed .title-word-drop.word-3,
-  .degree-reveal-ready .is-revealed .newsletter-word-drop.word-3 { animation-delay: 0.1s !important; }
-  .degree-reveal-ready .is-revealed .title-word-drop.word-4,
-  .degree-reveal-ready .is-revealed .newsletter-word-drop.word-4 { animation-delay: 0.14s !important; }
-  .degree-reveal-ready .is-revealed .title-word-drop.word-5,
-  .degree-reveal-ready .is-revealed .newsletter-word-drop.word-5 { animation-delay: 0.18s !important; }
-  .degree-reveal-ready .is-revealed .title-word-drop.word-6,
-  .degree-reveal-ready .is-revealed .newsletter-word-drop.word-6 { animation-delay: 0.22s !important; }
-
-  /* Search & review overlays mobile polish */
-  .search-modal-overlay {
-    padding: 3.75rem 1.15rem 1.5rem !important;
-    z-index: 10080 !important;
-  }
-  .search-main-input {
-    font-size: 1.15rem !important;
-  }
-  .search-close-btn {
-    width: 38px;
-    height: 38px;
-    font-size: 1.6rem !important;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .review-modal-overlay {
-    padding: 0.85rem !important;
-    z-index: 10080 !important;
-  }
-  .review-modal-box {
-    padding: 1.45rem 1.15rem !important;
-  }
-
-  /* Sleeker non-intrusive WhatsApp button */
-  .floating-whatsapp {
-    bottom: 14px !important;
-    right: 14px !important;
-    width: 44px !important;
-    height: 44px !important;
-    z-index: 950 !important;
-  }
-  .floating-whatsapp::before {
-    inset: -3px !important;
-  }
-  .floating-whatsapp svg {
-    width: 23px !important;
-    height: 23px !important;
-  }
-
-  /* Compact footer spacing */
-  .site-footer {
-    padding: 2.8rem 0 1.8rem !important;
-  }
-  .footer-main-grid {
-    gap: 2.2rem !important;
-  }
-}
-
-@media (max-width: 640px) {
-  /* Remove cropped vertical artwork banner in Login/Sign Up modal on mobile */
-  .login-brand-panel {
-    display: none !important;
-  }
-  .login-modal-box {
-    width: 100% !important;
-    max-width: 400px !important;
-  }
-  .login-form-panel-wrap {
-    padding: 2rem 1.35rem 1.5rem !important;
-  }
-
-  /* Keep footer legal links on clean single phrases without awkward breaks */
-  .footer-legal-row {
-    font-size: 13.5px !important;
-    gap: 10px !important;
-  }
-  .footer-policy-links {
-    flex-wrap: wrap !important;
-    gap: 6px 12px !important;
-  }
-  .footer-policy-links a {
-    white-space: nowrap;
-    font-size: 13.5px !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .brand-logo-img,
-  .site-header.scrolled .brand-logo-img {
-    height: 21px !important;
-    max-height: 22px !important;
-  }
-  .header-actions {
-    gap: 2px !important;
-  }
-  .action-btn {
-    width: 30px !important;
-    height: 30px !important;
-  }
-  .action-btn svg {
-    width: 17px !important;
-    height: 17px !important;
-  }
-  .mobile-nav-content {
-    width: 85% !important;
-    max-width: 320px !important;
-    padding: 1.5rem 1.35rem !important;
-  }
-  .mobile-nav-links {
-    gap: 1rem !important;
-  }
-  .mobile-nav-links a {
-    font-size: 1.2rem !important;
-  }
-}
-/* ==========================================================================
-   PAGE-SPECIFIC MOBILE OPTIMIZATIONS (STEP 4 - VIEWPORTS <= 768px)
-   Enhances mobile clarity across Home, Collections, About, Orders, Lookbook, Reviews & Legal
-   ========================================================================== */
-@media (max-width: 768px) {
-  /* ---- Homepage Mobile Refinements ---- */
-  .hero-quality-strip-banner {
-    padding: 0.9rem 0 !important;
-  }
-  .section-signature {
-    padding: 2.8rem 0 !important;
-  }
-  .section-creations {
-    padding: 3.2rem 0 2rem !important;
-  }
-  .section-atelier-parallax {
-    min-height: 330px !important;
-    padding: 3.2rem 0 !important;
-    background-attachment: scroll !important;
-  }
-  .atelier-parallax-overlay {
-    background: rgba(10, 12, 14, 0.56) !important;
-  }
-  .section-philosophy {
-    padding: 3rem 0 0 !important;
-  }
-  .section-testimonials {
-    padding: 3.2rem 0 !important;
-  }
-
-  /* ---- Collections Mobile Refinements (Prevent filter tab overlapping cards) ---- */
-  .floating-left-filter-btn {
-    position: relative !important;
-    top: auto !important;
-    bottom: auto !important;
-    left: auto !important;
-    transform: none !important;
-    width: calc(100% - 2.3rem) !important;
-    max-width: 356px !important;
-    margin: 0.85rem auto 0 !important;
-    justify-content: center !important;
-    border-radius: 6px !important;
-    border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
-    padding: 0.72rem 1.15rem !important;
-    z-index: 10 !important;
-    box-shadow: 0 4px 12px rgba(14, 48, 36, 0.14) !important;
-  }
-  .floating-left-filter-btn:hover {
-    transform: none !important;
-  }
-
-  /* ---- About Page Mobile Refinements ---- */
-  .ditre-hero-sec {
-    padding: 2rem 0 2.5rem !important;
-  }
-  .ditre-mission-sec,
-  .ditre-values-sec,
-  .ditre-precision-sec,
-  .ditre-team-sec,
-  .ditre-contact-sec {
-    padding: 3.2rem 0 !important;
-  }
-  .ditre-hero-quote-sec {
-    height: 360px !important;
-  }
-  .ditre-quote-overlay {
-    padding: 1.75rem 1.25rem !important;
-    background: rgba(0, 0, 0, 0.48) !important;
-  }
-  .ditre-quote-top-tag {
-    font-size: 1.55rem !important;
-  }
-  .ditre-quote-bottom-tag {
-    font-size: 1.25rem !important;
-  }
-  .ditre-carousel-arrows,
-  .ditre-quick-nav {
-    display: none !important;
-  }
-
-  /* ---- Orders Page Mobile Refinements ---- */
-  .track-section {
-    padding: 2.4rem 0 3.8rem !important;
-  }
-
-  /* ---- Legal Pages Mobile Refinements ---- */
-  .legal-section {
-    padding: 2.2rem 0 3.5rem !important;
-  }
-  .legal-sidebar {
-    padding: 1.25rem 1.15rem !important;
-  }
-  .legal-nav-list {
-    gap: 0.35rem !important;
-  }
-  .legal-body {
-    padding: 1.65rem 1.2rem !important;
-  }
-  .legal-block {
-    margin-bottom: 2.2rem !important;
-  }
-  .legal-block-title {
-    font-size: 1.42rem !important;
-  }
-  .legal-text,
-  .legal-list {
-    font-size: 0.92rem !important;
-    line-height: 1.72 !important;
-  }
-}
-
-@media (max-width: 640px) {
-  /* Homepage 2x2 Quality Strip & 2x2 Trust Bar */
-  .hero-quality-strip-banner .quality-strip-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 0.75rem 0.65rem !important;
-  }
-  .hero-quality-strip-banner .quality-strip-item {
-    font-size: 0.74rem !important;
-    gap: 0.45rem !important;
-  }
-  .hero-quality-strip-banner .quality-strip-item svg {
-    width: 17px !important;
-    height: 17px !important;
-  }
-  .trust-bar-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 1.4rem 0.75rem !important;
-  }
-  .trust-icon {
-    height: 32px !important;
-    margin-bottom: 0.55rem !important;
-  }
-  .trust-icon svg {
-    width: 26px !important;
-    height: 26px !important;
-  }
-  .trust-title {
-    font-size: 0.8rem !important;
-    white-space: normal !important;
-  }
-  .trust-desc {
-    font-size: 0.76rem !important;
-    white-space: normal !important;
-  }
-  .section-creations .product-image {
-    aspect-ratio: 4 / 3 !important;
-  }
-  .section-creations .product-info {
-    padding: 1.35rem 1.15rem 1.6rem !important;
-  }
-  .section-creations .product-info h3 {
-    font-size: 1.3rem !important;
-  }
-  .products-nav-btn {
-    width: 38px !important;
-    height: 38px !important;
-  }
-  .atelier-parallax-actions {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 0.75rem !important;
-  }
-  .btn-parallax {
-    width: 100% !important;
-    justify-content: center !important;
-  }
-
-  /* About: crisp mobile marquee typography & 2x2 Artisan Team Grid */
-  .ditre-marquee-sec {
-    padding: 1.35rem 0 !important;
-  }
-  .ditre-marquee-item {
-    font-size: clamp(1.65rem, 7.2vw, 2.3rem) !important;
-  }
-  .ditre-marquee-sep {
-    font-size: 1.15rem !important;
-  }
-  .ditre-team-gallery {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 14px 12px !important;
-  }
-  .ditre-artisan-photo {
-    height: 200px !important;
-    margin-bottom: 0.65rem !important;
-  }
-  .ditre-artisan-name {
-    font-size: 0.94rem !important;
-  }
-  .ditre-artisan-title {
-    font-size: 0.68rem !important;
-  }
-
-  /* Orders: fix 518px overflow by stacking tracking search form */
-  .track-search-card,
-  .track-result-card {
-    padding: 1.45rem 1.15rem !important;
-    margin-bottom: 2rem !important;
-  }
-  .track-form-row {
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
-  .track-input {
-    width: 100% !important;
-    text-align: center;
-  }
-  .track-form-row .btn-luxury-primary {
-    width: 100% !important;
-    padding: 0.92rem 1.2rem !important;
-  }
-  .orders-spec-footer {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-  }
-  .orders-spec-footer .btn-luxury-outline {
-    width: 100% !important;
-    justify-content: center !important;
-  }
-
-  /* Reviews: compact overview card on phones */
-  .feedback-section {
-    padding: 2.4rem 0 3.8rem !important;
-  }
-  .rating-overview-card {
-    padding: 1.55rem 1.15rem !important;
-    gap: 1.35rem !important;
-    margin-bottom: 2rem !important;
-  }
-  .rating-big-num {
-    font-size: 3.5rem !important;
-  }
-  .btn-open-review-form {
-    width: 100% !important;
-    padding: 0.92rem 1.2rem !important;
-  }
-}
-
-@media (max-width: 600px) {
-  /* Collections mobile grid & card image proportions */
-  .collection-sheet-section {
-    padding: 1rem 0 3rem !important;
-  }
-  .collection-grid {
-    max-width: 100% !important;
-    gap: 1.25rem !important;
-  }
-  .col-card {
-    max-width: 100% !important;
-  }
-  .col-card-img-holder {
-    min-height: 230px !important;
-    max-height: 265px !important;
-  }
-
-  /* Lookbook reader: un-crowd toolbar icons on narrow phones */
-  .lookbook-book-wrapper {
-    height: 430px !important;
-  }
-  .lookbook-download-wrapper {
-    margin-top: 18px !important;
-  }
-  .df-ui-print,
-  .df-ui-share,
-  .df-ui-fullscreen {
-    display: none !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .orders-card-actions {
-    flex-direction: column !important;
-    gap: 8px !important;
-  }
-  .orders-card-actions > * {
-    width: 100% !important;
-    justify-content: center !important;
-  }
-}
-@media (max-width: 480px) {
-  .search-main-input {
-    font-size: 0.96rem !important;
-  }
-  .review-card-author {
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-  }
-  .verified-buyer-pill {
-    white-space: nowrap !important;
-    font-size: 0.68rem !important;
-  }
-}
 /* Temporarily disabled external social links (FB / Instagram / X) */
 .footer-social-btn[aria-disabled="true"],
 .contact-minimal-socials a[aria-disabled="true"] {
@@ -14084,4 +13587,179 @@ body:has(.mobile-nav-overlay.active, .cart-drawer-overlay.active, .wishlist-draw
 }
 .contact-minimal-socials a[aria-disabled="true"]:hover {
   color: #787878;
+}
+/* ==========================================================================
+   ENLARGED HEADER FOR MOBILE DESKTOP-VIEW MODE
+   Only enlarges Header/Announcement bar on mobile devices while keeping rest identical to Desktop
+   ========================================================================== */
+html.mobile-desktop-mode .announcement-bar {
+  padding: 12px 26px !important;
+  font-size: 16px !important;
+}
+html.mobile-desktop-mode .announcement-message-slider {
+  width: min(820px, 68vw) !important;
+  height: 26px !important;
+}
+html.mobile-desktop-mode .announcement-message {
+  font-size: 16px !important;
+  letter-spacing: 0.05em !important;
+}
+html.mobile-desktop-mode .announcement-icon {
+  width: 18px !important;
+  height: 18px !important;
+}
+html.mobile-desktop-mode .announcement-currency span {
+  font-size: 14px !important;
+}
+html.mobile-desktop-mode .currency-select {
+  font-size: 15px !important;
+  padding: 4px 10px !important;
+}
+html.mobile-desktop-mode .site-header .header-container,
+html.mobile-desktop-mode .site-header.scrolled .header-container {
+  height: 140px !important;
+  min-height: 140px !important;
+  max-height: 140px !important;
+  padding: 0 28px !important;
+  gap: 14px !important;
+}
+html.mobile-desktop-mode .brand-logo-img,
+html.mobile-desktop-mode .site-header.scrolled .brand-logo-img {
+  height: 52px !important;
+  max-height: 54px !important;
+  width: auto !important;
+}
+html.mobile-desktop-mode .nav-menu {
+  gap: 15px !important;
+}
+html.mobile-desktop-mode .nav-link {
+  font-size: 15.5px !important;
+  letter-spacing: 0.04em !important;
+  padding: 12px 2px !important;
+  font-weight: 700 !important;
+}
+html.mobile-desktop-mode .nav-chevron {
+  width: 13px !important;
+  height: 13px !important;
+}
+html.mobile-desktop-mode .nav-dropdown-menu {
+  min-width: 260px !important;
+  padding: 8px 0 !important;
+}
+html.mobile-desktop-mode .nav-dropdown-item {
+  font-size: 17px !important;
+  padding: 14px 22px !important;
+}
+html.mobile-desktop-mode .header-actions {
+  gap: 8px !important;
+}
+html.mobile-desktop-mode .action-btn {
+  width: 48px !important;
+  height: 48px !important;
+}
+html.mobile-desktop-mode .action-btn svg {
+  width: 28px !important;
+  height: 28px !important;
+}
+html.mobile-desktop-mode .action-btn .header-vip-avatar {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 17px !important;
+  border-width: 2px !important;
+}
+html.mobile-desktop-mode .cart-count-badge {
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  font-size: 12px !important;
+  line-height: 22px !important;
+  top: 0 !important;
+  right: 0 !important;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .announcement-bar {
+    padding: 12px 26px !important;
+    font-size: 16px !important;
+  }
+  .announcement-message-slider {
+    width: min(820px, 68vw) !important;
+    height: 26px !important;
+  }
+  .announcement-message {
+    font-size: 16px !important;
+    letter-spacing: 0.05em !important;
+  }
+  .announcement-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .announcement-currency span {
+    font-size: 14px !important;
+  }
+  .currency-select {
+    font-size: 15px !important;
+    padding: 4px 10px !important;
+  }
+  .site-header .header-container,
+  .site-header.scrolled .header-container {
+    height: 140px !important;
+    min-height: 140px !important;
+    max-height: 140px !important;
+    padding: 0 28px !important;
+    gap: 14px !important;
+  }
+  .brand-logo-img,
+  .site-header.scrolled .brand-logo-img {
+    height: 52px !important;
+    max-height: 54px !important;
+    width: auto !important;
+  }
+  .nav-menu {
+    gap: 15px !important;
+  }
+  .nav-link {
+    font-size: 15.5px !important;
+    letter-spacing: 0.04em !important;
+    padding: 12px 2px !important;
+    font-weight: 700 !important;
+  }
+  .nav-chevron {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  .nav-dropdown-menu {
+    min-width: 260px !important;
+    padding: 8px 0 !important;
+  }
+  .nav-dropdown-item {
+    font-size: 17px !important;
+    padding: 14px 22px !important;
+  }
+  .header-actions {
+    gap: 8px !important;
+  }
+  .action-btn {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .action-btn svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .action-btn .header-vip-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 17px !important;
+    border-width: 2px !important;
+  }
+  .cart-count-badge {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    font-size: 12px !important;
+    line-height: 22px !important;
+    top: 0 !important;
+    right: 0 !important;
+  }
 }
