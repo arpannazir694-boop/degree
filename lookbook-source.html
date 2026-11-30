@@ -1,0 +1,942 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>De Degree Luxury Leather Lookbook</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=bw">
+  <link rel="apple-touch-icon" href="favicon.png?v=bw">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Carattere&family=Noto+Serif:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+    @page {
+      size: 8.5in 11in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #e6e3dd;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .lookbook-page {
+      width: 8.5in;
+      height: 11in;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.65in;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* TYPOGRAPHY */
+    .font-serif {
+      font-family: 'Noto Serif', Georgia, serif;
+    }
+    .font-script {
+      font-family: 'Carattere', cursive;
+    }
+    .font-sans {
+      font-family: 'Jost', sans-serif;
+    }
+
+    /* PAGE 1: FRONT COVER */
+    .page-cover {
+      background: radial-gradient(circle at 60% 40%, #3a251b 0%, #20130d 55%, #110906 100%);
+      color: #ffffff;
+      text-align: center;
+      align-items: center;
+      padding: 0.75in 0.65in;
+      border: 1px solid #1a0f0a;
+    }
+    .cover-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .cover-crest {
+      width: 58px;
+      height: auto;
+      opacity: 0.95;
+    }
+    .cover-logo {
+      width: 220px;
+      height: auto;
+      margin-top: 4px;
+    }
+    .cover-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #dfb28e;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+    .cover-image-frame {
+      width: 100%;
+      max-width: 5.6in;
+      height: 5.4in;
+      border: 1px solid rgba(223, 178, 142, 0.35);
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      margin: 18px 0;
+    }
+    .cover-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+    .cover-bottom {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .cover-title {
+      font-size: 1.55rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f9e6d4;
+    }
+    .cover-caption {
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(249, 230, 212, 0.75);
+    }
+    .cover-season-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(223, 178, 142, 0.25);
+      width: 80%;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #dfb28e;
+    }
+
+    /* PAGE 2: MANIFESTO & TABLE OF CONTENTS */
+    .page-light {
+      background: #faf8f5;
+      color: #1a1614;
+    }
+    .page-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #d9d2c7;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7a6e65;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 0.5in;
+      margin: auto 0;
+    }
+    .manifesto-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .manifesto-title {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      color: #17110e;
+      font-weight: 400;
+    }
+    .manifesto-quote {
+      font-family: 'Carattere', cursive;
+      font-size: 1.85rem;
+      line-height: 1.3;
+      color: #8c5332;
+    }
+    .manifesto-text {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: #4a423d;
+      font-weight: 300;
+    }
+    .manifesto-sign {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #8c5332;
+      font-weight: 600;
+    }
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-left: 20px;
+      border-left: 1px solid #e2dbce;
+    }
+    .toc-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-num {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: #8c5332;
+      font-weight: 600;
+    }
+    .toc-name {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.05rem;
+      color: #1a1614;
+    }
+    .toc-desc {
+      font-size: 0.78rem;
+      color: #6b625b;
+      line-height: 1.4;
+    }
+    .page-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #d9d2c7;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8c8279;
+    }
+
+    /* PAGE 3: THE ARTISAN WORKSHOP */
+    .page-dark {
+      background: #18120e;
+      color: #ffffff;
+    }
+    .page-dark .page-header-row {
+      border-color: rgba(223, 178, 142, 0.2);
+      color: rgba(249, 230, 212, 0.6);
+    }
+    .page-dark .page-footer-row {
+      border-color: rgba(223, 178, 142, 0.2);
+      color: rgba(249, 230, 212, 0.6);
+    }
+    .artisan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45in;
+      align-items: center;
+      margin: auto 0;
+    }
+    .artisan-photo-frame {
+      width: 100%;
+      height: 7in;
+      border: 1px solid rgba(223, 178, 142, 0.3);
+      padding: 6px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 4px;
+    }
+    .artisan-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+    .artisan-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .artisan-eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #dfb28e;
+      font-weight: 600;
+    }
+    .artisan-title {
+      font-size: 2.3rem;
+      line-height: 1.18;
+      color: #ffffff;
+      font-weight: 400;
+    }
+    .artisan-p {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(249, 230, 212, 0.82);
+      font-weight: 300;
+    }
+    .spec-badges-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .spec-badge-item {
+      padding: 10px 14px;
+      background: rgba(223, 178, 142, 0.08);
+      border-left: 2px solid #dfb28e;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.8rem;
+      color: #f9e6d4;
+      line-height: 1.45;
+    }
+    .spec-badge-item strong {
+      color: #dfb28e;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.82rem;
+    }
+
+    /* SPREAD PAGES (STUDY NO. 1, 2, 3) */
+    .study-layout {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .study-photo-large {
+      width: 100%;
+      height: 5.6in;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #d9d2c7;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      background: #eae5dc;
+    }
+    .study-photo-large img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .study-details-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.4in;
+      margin-top: 20px;
+    }
+    .study-info-col {
+      flex: 1;
+    }
+    .study-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8c5332;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .study-name {
+      font-size: 1.8rem;
+      color: #17110e;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .study-quote {
+      font-family: 'Carattere', cursive;
+      font-size: 1.5rem;
+      color: #8c5332;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .study-body {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: #594f48;
+      font-weight: 300;
+    }
+    .study-price-card {
+      padding: 16px 20px;
+      background: #f0ebe2;
+      border-radius: 4px;
+      text-align: right;
+      min-width: 1.8in;
+      border-left: 2px solid #8c5332;
+    }
+    .study-price-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #73675f;
+    }
+    .study-price-val {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #17110e;
+      margin: 4px 0;
+    }
+    .study-avail {
+      font-size: 0.72rem;
+      color: #8c5332;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* DUAL PRODUCT SHOWCASE PAGE */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4in;
+      margin: auto 0;
+    }
+    .dual-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dual-photo-box {
+      width: 100%;
+      height: 4.8in;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #d9d2c7;
+      background: #f2ede5;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+    .dual-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dual-title {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #1a1411;
+      line-height: 1.25;
+    }
+    .dual-desc {
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: #5e544d;
+      font-weight: 300;
+    }
+    .dual-specs {
+      font-size: 0.75rem;
+      color: #8c5332;
+      font-weight: 500;
+    }
+
+    /* HEIRLOOM DUFFEL DARK PAGE */
+    .duffel-hero-box {
+      width: 100%;
+      height: 5.4in;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(223, 178, 142, 0.3);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+      background: #000;
+      margin: 14px 0;
+    }
+    .duffel-hero-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* PAGE 10: BACK COVER */
+    .page-back {
+      background: radial-gradient(circle at 50% 50%, #291810 0%, #170d09 60%, #0d0705 100%);
+      color: #ffffff;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      padding: 1in 0.8in;
+      gap: 28px;
+    }
+    .back-crest {
+      width: 70px;
+      height: auto;
+      opacity: 0.95;
+    }
+    .back-logo {
+      width: 260px;
+      height: auto;
+    }
+    .back-tagline {
+      font-family: 'Noto Serif', serif;
+      font-size: 1.35rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f9e6d4;
+      max-width: 5in;
+      line-height: 1.5;
+    }
+    .back-divider {
+      width: 60px;
+      height: 1.5px;
+      background: #dfb28e;
+      margin: 4px auto;
+    }
+    .back-promise {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: rgba(249, 230, 212, 0.8);
+      max-width: 5.2in;
+      font-weight: 300;
+    }
+    .back-locations {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #dfb28e;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .back-contact-box {
+      border-top: 1px solid rgba(223, 178, 142, 0.2);
+      padding-top: 18px;
+      width: 80%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: rgba(249, 230, 212, 0.65);
+      letter-spacing: 0.1em;
+    }
+    .back-contact-box strong {
+      color: #ffffff;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       PAGE 1: FRONT COVER
+       ========================================== -->
+  <div class="lookbook-page page-cover">
+    <div class="cover-top">
+      <img src="crest-white.png" class="cover-crest" alt="De Degree Crest">
+      <img src="logo-white-trimmed.png" class="cover-logo" alt="De Degree Luxury Leather">
+      <span class="cover-eyebrow">AUTUMN • WINTER VISUAL LOOKBOOK</span>
+    </div>
+
+    <div class="cover-image-frame">
+      <img src="canvas-tote-hook.png" class="cover-image" alt="De Degree Signature Multi-Pocket Tote">
+    </div>
+
+    <div class="cover-bottom">
+      <div class="cover-title font-serif">QUIET LUXURY &amp; TACTILE FORM</div>
+      <div class="cover-caption">A Photographic Essay on Italian Craftsmanship</div>
+      <div class="cover-season-bar">VOL. II • AUTUMN / WINTER 2026 • FLORENCE &amp; MILAN</div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 2: MANIFESTO & TABLE OF CONTENTS
+       ========================================== -->
+  <div class="lookbook-page page-light">
+    <div class="page-header-row">
+      <span>De Degree Luxury Leather</span>
+      <span>Autumn / Winter Lookbook</span>
+      <span>Page 02</span>
+    </div>
+
+    <div class="toc-grid">
+      <div class="manifesto-box">
+        <h2 class="manifesto-title font-serif">The Manifesto of Slow Craftsmanship</h2>
+        <div class="manifesto-quote">From a sketch to a lasting heirloom</div>
+        <p class="manifesto-text">
+          In an era of fleeting trends and synthetic substitutes, De Degree champions permanence. Every hide is selected by hand from multi-generational Tuscan tanneries, tanned slowly with chestnut and mimosa barks, and finished with beeswax and saddle stitching.
+        </p>
+        <p class="manifesto-text">
+          Our silhouettes marry architectural clarity with functional warmth—bags designed to age with poise and accompany you across decades of journeys.
+        </p>
+        <div class="manifesto-sign font-serif">— Studio Florence, Head of Leathercraft</div>
+      </div>
+
+      <div class="toc-list">
+        <div class="toc-item">
+          <span class="toc-num">01 / STUDY</span>
+          <div class="toc-name">The Signature Multi-Pocket Tote</div>
+          <div class="toc-desc">Morning light study on oak with hand-burnished edges.</div>
+        </div>
+        <div class="toc-item">
+          <span class="toc-num">02 / STUDY</span>
+          <div class="toc-name">The Heritage Saddle Crossbody</div>
+          <div class="toc-desc">Equestrian curves and heavy pebble-grain calfskin.</div>
+        </div>
+        <div class="toc-item">
+          <span class="toc-num">03 / STUDY</span>
+          <div class="toc-name">The Riviera Croc Baguette</div>
+          <div class="toc-desc">Polished palladium push-lock in autumn raking sun.</div>
+        </div>
+        <div class="toc-item">
+          <span class="toc-num">04 / TRAVEL</span>
+          <div class="toc-name">The Heirloom Crocodile Weekender</div>
+          <div class="toc-desc">Cabin-approved 45L travel luxury for journeys.</div>
+        </div>
+        <div class="toc-item">
+          <span class="toc-num">05 / CRAFT</span>
+          <div class="toc-name">Materials &amp; Lifetime Guarantee</div>
+          <div class="toc-desc">Waxed thread saddle stitch and brass hardware.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer-row">
+      <span>Slow Italian Craftsmanship</span>
+      <span>Lifetime Stitch Guarantee</span>
+      <span>02</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 3: THE LEATHER WORKSHOP
+       ========================================== -->
+  <div class="lookbook-page page-dark">
+    <div class="page-header-row">
+      <span>De Degree House</span>
+      <span>Materials &amp; Heritage</span>
+      <span>Page 03</span>
+    </div>
+
+    <div class="artisan-grid">
+      <div class="artisan-photo-frame">
+        <img src="leathercraft-industrial-sewing.png" class="artisan-photo" alt="Artisan Leathercraft in Workshop">
+      </div>
+
+      <div class="artisan-content">
+        <span class="artisan-eyebrow">HEIRLOOM METHODOLOGY</span>
+        <h2 class="artisan-title font-serif">The Art of the Saddle Stitch</h2>
+        <div class="font-script" style="font-size: 1.8rem; color: #dfb28e; margin-top: -8px;">Crafted by hands that remember</div>
+        <p class="artisan-p">
+          Each seam is hand-punched with French pricking irons and sewn using two needles with continuous waxed linen cord. When tensioned with precision, a saddle stitch will never unravel—even under decades of bodily warmth and heavy carry.
+        </p>
+
+        <div class="spec-badges-col">
+          <div class="spec-badge-item">
+            <strong>1. Full-Grain Tuscan Calfskin</strong>
+            Natural open-pore grain that develops rich honeyed patina over seasons of wear.
+          </div>
+          <div class="spec-badge-item">
+            <strong>2. Solid Brass Hardware</strong>
+            Cast and hand-polished with palladium and aged champagne finishes.
+          </div>
+          <div class="spec-badge-item">
+            <strong>3. Five-Step Edge Burnishing</strong>
+            Sealed with organic beeswax to resist rain, moisture, and daily abrasion.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer-row">
+      <span>Firenze • Milano</span>
+      <span>Master Workshop</span>
+      <span>03</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 4: STUDY NO. 01 • THE SIGNATURE TOTE
+       ========================================== -->
+  <div class="lookbook-page page-light">
+    <div class="page-header-row">
+      <span>De Degree Editorial</span>
+      <span>Study No. 01</span>
+      <span>Page 04</span>
+    </div>
+
+    <div class="study-layout">
+      <div class="study-photo-large">
+        <img src="canvas-tote-hook.png" alt="Morning Light in The Studio — The Signature Tote">
+      </div>
+
+      <div class="study-details-row">
+        <div class="study-info-col">
+          <div class="study-tag">Study No. 01 • Morning Light</div>
+          <h2 class="study-name font-serif">The Signature Multi-Pocket Tote</h2>
+          <div class="study-quote">"Tactile warmth on reclaimed oak. The uncorrected canvas breathes while vegetable-tanned handles hold their form."</div>
+          <p class="study-body">
+            Captured in our daylight workshop alongside dried botanicals and editorial periodicals. Crafted with dual deep exterior slip pockets, solid brass buckle strap adjusters, and reinforced base gussets that keep the bag standing upright on any surface.
+          </p>
+        </div>
+
+        <div class="study-price-card">
+          <div class="study-price-label">Model No.</div>
+          <div style="font-size: 0.85rem; font-weight: 600; color: #8c5332; margin-bottom: 6px;">DEG-TOT-01</div>
+          <div class="study-price-label">Price</div>
+          <div class="study-price-val">₹14,800</div>
+          <div class="study-avail">In Stock • Direct Dispatch</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer-row">
+      <span>De Degree Luxury Bags</span>
+      <span>Studio Study Series</span>
+      <span>04</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 5: CANVAS & LEATHER FIELD CARRYALL
+       ========================================== -->
+  <div class="lookbook-page page-light">
+    <div class="page-header-row">
+      <span>De Degree Collection</span>
+      <span>Field &amp; Studio</span>
+      <span>Page 05</span>
+    </div>
+
+    <div class="dual-grid">
+      <div class="dual-card">
+        <div class="dual-photo-box">
+          <img src="canvas-tote-hook.png" alt="Canvas Tote with Solid Brass Hook">
+        </div>
+        <h3 class="dual-title font-serif">The Grand Field Hook Carryall</h3>
+        <p class="dual-desc">
+          High-density 18oz natural canvas coupled with heavy cognac bridle leather handles and solid brass trigger clasp.
+        </p>
+        <div class="dual-specs">Dimensions: 42cm x 34cm x 16cm • ₹12,900</div>
+      </div>
+
+      <div class="dual-card">
+        <div class="dual-photo-box">
+          <img src="hero-hanging-tote.png" alt="Hanging Minimalist Leather Tote">
+        </div>
+        <h3 class="dual-title font-serif">The Minimalist Leather Shoulder Tote</h3>
+        <p class="dual-desc">
+          Featherweight full-grain calf hide draped naturally on peg rail. Includes magnetic top closure and phone pocket.
+        </p>
+        <div class="dual-specs">Dimensions: 36cm x 30cm x 12cm • ₹11,500</div>
+      </div>
+    </div>
+
+    <div class="page-footer-row">
+      <span>Dual-Material Craftsmanship</span>
+      <span>100% Sustainably Sourced</span>
+      <span>05</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 6: STUDY NO. 02 • THE HERITAGE SADDLE
+       ========================================== -->
+  <div class="lookbook-page page-light">
+    <div class="page-header-row">
+      <span>De Degree Editorial</span>
+      <span>Study No. 02</span>
+      <span>Page 06</span>
+    </div>
+
+    <div class="study-layout">
+      <div class="study-photo-large">
+        <img src="about-bag-frameless.png" alt="Architectural Form — The Heritage Saddle Crossbody">
+      </div>
+
+      <div class="study-details-row">
+        <div class="study-info-col">
+          <div class="study-tag">Study No. 02 • Stone &amp; Hide</div>
+          <h2 class="study-name font-serif">The 245 Heritage Saddle Crossbody</h2>
+          <div class="study-quote">"A study in equestrian balance. The pebbled flap drapes with heavy grace against a travertine plinth."</div>
+          <p class="study-body">
+            The stenciled canvas body pays quiet tribute to vintage field couriers, while the rich cognac leather flap softens with bodily warmth over seasons of wear. Features an adjustable shoulder strap with antiqued roller buckles.
+          </p>
+        </div>
+
+        <div class="study-price-card">
+          <div class="study-price-label">Model No.</div>
+          <div style="font-size: 0.85rem; font-weight: 600; color: #8c5332; margin-bottom: 6px;">DEG-SDL-02</div>
+          <div class="study-price-label">Price</div>
+          <div class="study-price-val">₹12,500</div>
+          <div class="study-avail">Signature Bestseller</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer-row">
+      <span>Equestrian Refinement</span>
+      <span>Handcrafted in Florence</span>
+      <span>06</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 7: HANDBAG COUTURE • AURELIA & CAPRI
+       ========================================== -->
+  <div class="lookbook-page page-light">
+    <div class="page-header-row">
+      <span>De Degree Handbags</span>
+      <span>Sculptural Form</span>
+      <span>Page 07</span>
+    </div>
+
+    <div class="dual-grid">
+      <div class="dual-card">
+        <div class="dual-photo-box">
+          <img src="about-bag-frameless.png" alt="Aurelia Structured Flap Handbag">
+        </div>
+        <h3 class="dual-title font-serif">Aurelia Structured Flap Handbag</h3>
+        <p class="dual-desc">
+          Sculpted architectural leather silhouette with gold-tone palladium turnlock and microfiber suede lining.
+        </p>
+        <div class="dual-specs">Full-Grain Italian Calfskin • ₹12,800</div>
+      </div>
+
+      <div class="dual-card">
+        <div class="dual-photo-box">
+          <img src="hero-clean-tote.png" alt="Verona Pleated Handle Handbag">
+        </div>
+        <h3 class="dual-title font-serif">Verona Pleated Handle Handbag</h3>
+        <p class="dual-desc">
+          Drum-dyed vachetta hide featuring braided grab handle, secure zip ceiling, and protective bottom metal feet.
+        </p>
+        <div class="dual-specs">Vachetta Drum-Dyed Leather • ₹13,900</div>
+      </div>
+    </div>
+
+    <div class="page-footer-row">
+      <span>Italian Calfskin</span>
+      <span>Lifetime Stitch Guarantee</span>
+      <span>07</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 8: STUDY NO. 03 • THE RIVIERA CROC
+       ========================================== -->
+  <div class="lookbook-page page-dark" style="background: #1b120c;">
+    <div class="page-header-row">
+      <span>De Degree Editorial</span>
+      <span>Study No. 03</span>
+      <span>Page 08</span>
+    </div>
+
+    <div class="study-layout">
+      <div class="study-photo-large" style="border-color: rgba(223, 178, 142, 0.35); box-shadow: 0 15px 40px rgba(0,0,0,0.7);">
+        <img src="brown-crocodile-leather-duffel.png" alt="Sunbeam & Glaze — The Riviera Baguette">
+      </div>
+
+      <div class="study-details-row">
+        <div class="study-info-col">
+          <div class="study-tag" style="color: #dfb28e;">Study No. 03 • Sunset Patina</div>
+          <h2 class="study-name font-serif" style="color: #ffffff;">The Riviera Croc Baguette</h2>
+          <div class="study-quote" style="color: #deb592;">"Deep crocodile scales catching autumnal raking light. Heirloom craftsmanship ready for midnight terraces."</div>
+          <p class="study-body" style="color: rgba(249, 230, 212, 0.82);">
+            Suspended from a minimalist peg rail beside freshly picked citrus. The polished palladium push-lock delivers security with tactile satisfaction, paired with an ultra-soft lambskin interior slip pocket.
+          </p>
+        </div>
+
+        <div class="study-price-card" style="background: rgba(45, 28, 19, 0.85); border-left-color: #dfb28e;">
+          <div class="study-price-label" style="color: #dfb28e;">Model No.</div>
+          <div style="font-size: 0.85rem; font-weight: 600; color: #ffffff; margin-bottom: 6px;">DEG-BGT-03</div>
+          <div class="study-price-label" style="color: #dfb28e;">Price</div>
+          <div class="study-price-val" style="color: #ffffff;">₹16,900</div>
+          <div class="study-avail" style="color: #dfb28e;">Limited Edition Run</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer-row">
+      <span>Heirloom Exotic Emboss</span>
+      <span>Handcrafted in Milan</span>
+      <span>08</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 9: THE CROCODILE WEEKENDER DUFFEL
+       ========================================== -->
+  <div class="lookbook-page page-dark" style="background: #140d09;">
+    <div class="page-header-row">
+      <span>De Degree Travel</span>
+      <span>Grand Voyage</span>
+      <span>Page 09</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+      <div>
+        <span class="artisan-eyebrow">SIGNATURE TRAVEL PIECE</span>
+        <h2 class="font-serif" style="font-size: 2.2rem; color: #ffffff; margin: 4px 0 8px;">The Heirloom Crocodile Weekender Duffel</h2>
+        <div class="font-script" style="font-size: 1.6rem; color: #dfb28e;">Engineered for transatlantic journeys</div>
+      </div>
+
+      <div class="duffel-hero-box">
+        <img src="brown-crocodile-leather-duffel.png" alt="Heirloom Brown Crocodile Leather Duffel Bag">
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 0.3in; align-items: center;">
+        <p style="font-size: 0.84rem; line-height: 1.7; color: rgba(249, 230, 212, 0.8); font-weight: 300;">
+          Crafted from hand-patinated crocodile embossed hide with reinforced corners, heavy dual brass two-way zippers, luggage trolley sleeve, and detachable padded ergonomic shoulder strap. 45-Liter cabin approved capacity.
+        </p>
+        <div style="padding: 12px 18px; background: rgba(223, 178, 142, 0.1); border-left: 2px solid #dfb28e; border-radius: 0 4px 4px 0;">
+          <div style="font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #dfb28e;">Voyage Edition</div>
+          <div class="font-serif" style="font-size: 1.4rem; color: #ffffff; font-weight: 600; margin: 2px 0;">₹24,500</div>
+          <div style="font-size: 0.7rem; color: rgba(249,230,212,0.7);">Complimentary Monogramming</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer-row">
+      <span>De Degree Travel Collections</span>
+      <span>Cabin Approved</span>
+      <span>09</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       PAGE 10: BACK COVER
+       ========================================== -->
+  <div class="lookbook-page page-back">
+    <img src="crest-white.png" class="back-crest" alt="De Degree Crest">
+    <img src="logo-white-trimmed.png" class="back-logo" alt="De Degree Luxury Leather">
+    <div class="back-divider"></div>
+
+    <h2 class="back-tagline font-serif">THE PURSUIT OF TACTILE PERFECTION</h2>
+
+    <p class="back-promise">
+      "Every De Degree piece carries our Lifetime Stitch Guarantee. If a seam ever yields across your lifetime of carry, we repair it in our Florence workshop free of charge."
+    </p>
+
+    <div class="back-locations">
+      <span>FLORENCE</span>
+      <span>•</span>
+      <span>MILAN</span>
+      <span>•</span>
+      <span>PARIS</span>
+      <span>•</span>
+      <span>NEW DELHI</span>
+    </div>
+
+    <div class="back-contact-box">
+      <div><strong>CLIENT CONCIERGE:</strong> +91 8104099425 • concierge@dedegree.com</div>
+      <div><strong>OFFICIAL HOUSE:</strong> WWW.DEDEGREE.COM • @DEDEGREE.LUXURY</div>
+      <div style="margin-top: 4px; font-size: 0.68rem; opacity: 0.7;">© 2026 DE DEGREE LUXURY LEATHER GOODS. ALL RIGHTS RESERVED.</div>
+    </div>
+  </div>
+
+</body>
+</html>
