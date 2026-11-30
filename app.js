@@ -3,11 +3,20 @@
  * High-performance interactive store engine with cross-page persistence
  */
 
+(function () {
+  const ua = navigator.userAgent || '';
+  const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  const isCoarseOnly = !!(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+  if (isMobileUA || isCoarseOnly) {
+    document.documentElement.classList.add('mobile-desktop-mode');
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // ==========================================
   // MASTER COMPANY COLLECTIONS (24 PIECES ACROSS 3 SIGNATURE LINES)
-  // Complete with Flipkart-style pricing, discounts, ratings, colors & specs
+  // Complete with Flipkart-style pricing, discounts, aratings, colors & specs
   // ==========================================
   const companyCollections = [
 
@@ -5156,6 +5165,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (hamburgerBtn) {
     hamburgerBtn.addEventListener('click', openMobileNav);
+  }
+
+  // Touch-friendly dropdown toggle for desktop nav when scaled on mobile devices
+  const navDropdownItems = document.querySelectorAll('.nav-item.has-dropdown');
+  if (navDropdownItems.length > 0) {
+    navDropdownItems.forEach(item => {
+      const trigger = item.querySelector('.nav-dropdown-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', (e) => {
+        const isCoarse = document.documentElement.classList.contains('mobile-desktop-mode') ||
+          (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+        if (!isCoarse && trigger.tagName.toLowerCase() === 'a') return;
+
+        const isOpen = item.classList.contains('dropdown-open');
+        if (trigger.tagName.toLowerCase() === 'button' || !isOpen) {
+          e.preventDefault();
+          e.stopPropagation();
+          navDropdownItems.forEach(other => {
+            if (other !== item) {
+              other.classList.remove('dropdown-open');
+              const ot = other.querySelector('.nav-dropdown-trigger');
+              if (ot) ot.setAttribute('aria-expanded', 'false');
+            }
+          });
+          item.classList.toggle('dropdown-open', !isOpen);
+          trigger.setAttribute('aria-expanded', String(!isOpen));
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-item.has-dropdown')) {
+        navDropdownItems.forEach(item => {
+          item.classList.remove('dropdown-open');
+          const t = item.querySelector('.nav-dropdown-trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
   }
   if (mobileNavClose) {
     mobileNavClose.addEventListener('click', closeMobileNav);
