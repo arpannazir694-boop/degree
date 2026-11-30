@@ -1,0 +1,3889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — De Degree</title>
+  <meta name="description" content="Client profile for De Degree Luxury Leather.">
+  <link rel="icon" type="image/png" href="favicon.png?v=bw">
+  <link rel="apple-touch-icon" href="favicon.png?v=bw">
+  <!-- Anti-Cache Security Headers -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Immediate Synchronous Auth Guard (Zero-Flash Security & bfcache Trap) -->
+  <script>
+    (function() {
+      function checkActiveVIPAuth() {
+        try {
+          var raw = localStorage.getItem('degree_vip_user');
+          if (!raw || raw === '{}' || raw === 'null') return false;
+          var u = JSON.parse(raw);
+          return !!(u && (u.email || u.id || u.name));
+        } catch(e) {
+          return false;
+        }
+      }
+
+      function enforceLockedRoute() {
+        if (!checkActiveVIPAuth()) {
+          try { sessionStorage.setItem('degree_open_login', '1'); } catch(e) {}
+          if (document.documentElement) {
+            document.documentElement.classList.add('degree-auth-locked');
+          }
+          window.location.replace('index.html?login=open');
+          return false;
+        } else {
+          if (document.documentElement) {
+            document.documentElement.classList.remove('degree-auth-locked');
+          }
+          return true;
+        }
+      }
+
+      // 1. Run synchronously before DOM parsing begins
+      enforceLockedRoute();
+
+      // 2. Browser Back / Forward button trap (bfcache restoration)
+      window.addEventListener('pageshow', function(event) {
+        enforceLockedRoute();
+      });
+
+      // 3. Multi-tab logout trap
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'degree_vip_user') {
+          enforceLockedRoute();
+        }
+      });
+    })();
+  </script>
+
+  <!-- Fonts & Sheet Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://docs.google.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=73.0">
+  <link rel="stylesheet" href="leaflet.css">
+  <script src="leaflet.js"></script>
+
+  <style>
+
+    html.degree-auth-locked,
+    html.degree-auth-locked body {
+      display: none !important;
+    }
+
+    #viewLoggedIn {
+      display: none;
+    }
+
+    /* Luxury Locked Access Card (Shown when signed out or locked) */
+    .profile-locked-card {
+      background: #ffffff;
+      border: 1px solid rgba(14, 48, 36, 0.12);
+      border-radius: 10px;
+      padding: 3.5rem 2rem;
+      max-width: 540px;
+      margin: 3.5rem auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 14px 40px rgba(17, 20, 19, 0.06);
+    }
+
+    .locked-icon-shield {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #f7f5ee;
+      border: 1.5px solid rgba(140, 83, 43, 0.25);
+      color: #8c532b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .locked-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8c532b;
+      background: rgba(140, 83, 43, 0.08);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      margin-bottom: 0.8rem;
+    }
+
+    .locked-title {
+      font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+      font-size: 1.85rem;
+      color: #111413;
+      margin: 0 0 0.7rem;
+      font-weight: 600;
+    }
+
+    .locked-desc {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #555e59;
+      max-width: 440px;
+      margin: 0 0 2rem;
+    }
+
+    .locked-actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-unlock-login {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #111413;
+      color: #ffffff;
+      padding: 0.85rem 1.6rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-unlock-login:hover {
+      background: #0e3024;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(14, 48, 36, 0.25);
+    }
+
+    .btn-return-home {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.85rem 1.4rem;
+      border: 1px solid rgba(17, 20, 19, 0.2);
+      border-radius: 6px;
+      color: #111413;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-return-home:hover {
+      border-color: #111413;
+      background: #f7f5ee;
+    }
+
+    html,
+    body {
+      background-color: #e6e8ea !important;
+    }
+
+    body {
+      background-color: #e6e8ea !important;
+      font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #14171c;
+    }
+
+    .site-header {
+      margin-bottom: 0 !important;
+    }
+
+    /* Luxury Patron Dashboard Layout */
+    .profile-dashboard-wrapper {
+      max-width: 1040px;
+      margin: 16px auto 36px;
+      padding: 0 16px;
+      box-sizing: border-box;
+    }
+
+    .profile-dashboard-grid {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* ==========================================
+       LEFT SIDEBAR CARD
+       ========================================== */
+    .profile-sidebar-card {
+      background: #ffffff;
+      border: 1px solid #f0e6de;
+      border-radius: 0;
+      padding: 18px 14px 18px;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      height: 100%;
+    }
+
+    .sidebar-user-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .sidebar-avatar-ring {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid #ba8c63;
+      pointer-events: none;
+    }
+
+    .sidebar-avatar-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #24201c 0%, #12100e 100%);
+      border: 2px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    .sidebar-avatar-initial {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      display: block;
+    }
+
+    .sidebar-avatar-img {
+      display: none !important;
+    }
+
+    .sidebar-user-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0 0 3px 0;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .sidebar-user-email {
+      font-size: 0.74rem;
+      color: #555b63;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 0 0 10px 0;
+      word-break: break-all;
+      line-height: 1.2;
+    }
+
+    .sidebar-user-email svg {
+      color: #6e3518;
+      flex-shrink: 0;
+    }
+
+    .btn-edit-profile-pill {
+      background: #6e3518;
+      color: #ffffff;
+      border: none;
+      border-radius: 0;
+      padding: 5px 16px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(110, 53, 24, 0.15);
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+
+    .btn-edit-profile-pill:hover {
+      background: #54280f;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(110, 53, 24, 0.22);
+    }
+
+    /* Sidebar Navigation List */
+    .sidebar-nav-container {
+      width: 100%;
+    }
+
+    .sidebar-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-nav-item {
+      position: relative;
+      border-bottom: 1px solid #f6f0ea;
+    }
+
+    .sidebar-nav-item:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: #2a2e34;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 0;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      box-sizing: border-box;
+      line-height: 1;
+    }
+
+    .sidebar-nav-link svg {
+      color: #6e3518;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .sidebar-nav-link:hover {
+      background: rgba(248, 235, 226, 0.45);
+      color: #14171c;
+    }
+
+    .sidebar-nav-item.active .sidebar-nav-link {
+      background: #f8ebe2;
+      color: #14171c;
+      font-weight: 600;
+    }
+
+    .sidebar-nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 2px;
+      bottom: 2px;
+      width: 4px;
+      background: #6e3518;
+      border-radius: 0;
+      z-index: 2;
+    }
+
+    /* Sign Out Button in Sidebar */
+    .sidebar-signout-wrap {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .btn-sidebar-signout {
+      width: 100%;
+      border: 1px solid #6e3518;
+      background: transparent;
+      color: #6e3518;
+      border-radius: 0;
+      padding: 6px 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-sidebar-signout svg {
+      color: #6e3518;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-sidebar-signout:hover {
+      background: #6e3518;
+      color: #ffffff;
+    }
+
+    .btn-sidebar-signout:hover svg {
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    /* ==========================================
+       RIGHT MAIN CONTENT CARD
+       ========================================== */
+    .profile-main-card {
+      background: #ffffff;
+      border: 1px solid #f0e6de;
+      border-radius: 0;
+      padding: 18px 24px 18px;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.02);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .main-card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .main-card-title-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .main-card-title-bar {
+      display: none;
+    }
+
+    .main-card-heading {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .btn-main-personal-details {
+      border: 1px solid #6e3518;
+      background: transparent;
+      color: #14171c;
+      border-radius: 0;
+      padding: 5px 14px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-main-personal-details svg {
+      color: #6e3518;
+    }
+
+    .btn-main-personal-details:hover {
+      background: #6e3518;
+      color: #ffffff;
+    }
+
+    .btn-main-personal-details:hover svg {
+      color: #ffffff;
+    }
+
+    /* Stats 3 Cards Row */
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-metric-card {
+      background: #fbf7f4;
+      border: 1px solid #f2e9e2;
+      border-radius: 0;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .stat-metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      background: #f8f1eb;
+    }
+
+    .stat-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 0;
+      background: #f6e8df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon-circle svg {
+      color: #6e3518;
+      stroke-width: 1.8;
+    }
+
+    .stat-info-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-big-num {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #14171c;
+      line-height: 1.1;
+    }
+
+    .stat-label-text {
+      font-size: 0.74rem;
+      color: #555b63;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    /* Account Details Sub-Card */
+    .account-details-subcard {
+      border: 1px solid #f0e6de;
+      border-radius: 0;
+      padding: 16px 20px 14px;
+      background: #ffffff;
+      box-sizing: border-box;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .account-subcard-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0 0 12px 0;
+    }
+
+    .account-field-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .account-field-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f6f0ea;
+      font-size: 0.82rem;
+    }
+
+    .account-field-row:last-child {
+      border-bottom: none;
+      padding-bottom: 1px;
+    }
+
+    .account-field-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #22252a;
+    }
+
+    .account-field-label svg {
+      color: #6e3518;
+      flex-shrink: 0;
+    }
+
+    .account-field-val {
+      font-weight: 500;
+      color: #14171c;
+    }
+
+    /* Saved Items Sub-Card */
+    .saved-items-subcard {
+      display: none;
+      border: 1px solid #f0e6de;
+      border-radius: 0;
+      padding: 16px 20px;
+      background: #ffffff;
+      box-sizing: border-box;
+      flex: 1;
+    }
+
+    .saved-items-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .saved-items-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0;
+    }
+
+    .btn-back-to-acc {
+      background: transparent;
+      border: 1px solid #6e3518;
+      color: #6e3518;
+      border-radius: 0;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .btn-back-to-acc:hover {
+      background: #6e3518;
+      color: #ffffff;
+    }
+
+    .profile-wishlist-grid-view {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .profile-bag-tile {
+      aspect-ratio: 1;
+      border-radius: 0;
+      background: #fbf7f4;
+      border: 1px solid #f0e6de;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .profile-bag-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+      border-color: #6e3518;
+    }
+
+    .profile-bag-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .profile-bag-tooltip {
+      position: absolute;
+      bottom: 5px;
+      left: 5px;
+      right: 5px;
+      background: rgba(20, 23, 28, 0.75);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 0.68rem;
+      padding: 3px 6px;
+      border-radius: 0;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .profile-bag-tile:hover .profile-bag-tooltip {
+      opacity: 1;
+    }
+
+    /* Delivery Addresses Sub-Card */
+    .addresses-subcard {
+      display: none;
+      border: 1px solid #f0e6de;
+      border-radius: 0;
+      padding: 18px 20px;
+      background: #ffffff;
+      box-sizing: border-box;
+      flex: 1;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .addresses-subcard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f6f0ea;
+      flex-wrap: wrap;
+    }
+
+    .addresses-header-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .addresses-subcard-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0;
+    }
+
+    .addresses-subcard-subtitle {
+      font-size: 0.74rem;
+      color: #6b7078;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .addresses-subcard-subtitle strong {
+      color: #14171c;
+      font-weight: 600;
+    }
+
+    .addresses-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-addr-sync {
+      background: #fbf7f4;
+      border: 1px solid #e7d9ce;
+      color: #6e3518;
+      border-radius: 0;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-addr-sync:hover {
+      background: #f6e8df;
+      border-color: #6e3518;
+    }
+
+    .btn-addr-sync.is-loading svg {
+      animation: addrSpin 0.85s linear infinite;
+    }
+
+    @keyframes addrSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-addr-primary {
+      background: #6e3518;
+      border: 1px solid #6e3518;
+      color: #ffffff;
+      border-radius: 0;
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-addr-primary:hover {
+      background: #54280f;
+      border-color: #54280f;
+    }
+
+    .btn-add-new-addr {
+      background: #6e3518;
+      border: 1px solid #6e3518;
+      color: #ffffff;
+      border-radius: 0;
+      padding: 7px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-add-new-addr:hover {
+      background: #54280f;
+      border-color: #54280f;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(110, 53, 24, 0.18);
+    }
+
+    .addresses-content-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 364px;
+      max-height: 364px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+    }
+
+    .addresses-content-body::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+      width: 0;
+      height: 0;
+    }
+
+    .address-loading-state {
+      background: #fbf7f4;
+      border: 1px solid #f2e9e2;
+      padding: 34px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .address-spinner {
+      width: 28px;
+      height: 28px;
+      border: 2.5px solid #f0e6de;
+      border-top-color: #6e3518;
+      border-radius: 50%;
+      animation: addrSpin 0.8s linear infinite;
+    }
+
+    .address-loading-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #14171c;
+    }
+
+    .address-loading-sub {
+      font-size: 0.75rem;
+      color: #6b7078;
+    }
+
+    .delivery-address-card {
+      background: #fbf7f4;
+      border: 1px solid #f0e6de;
+      border-left: 4px solid #d4bea9;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .delivery-address-card:hover {
+      box-shadow: 0 4px 14px rgba(110, 53, 24, 0.06);
+      border-color: #e4d4c6;
+      border-left-color: #ba8c63;
+    }
+
+    .delivery-address-card.is-primary {
+      background: linear-gradient(135deg, #fdf3ea 0%, #f8e8d9 100%);
+      border: 1px solid #dfb897;
+      border-left: 4px solid #6e3518;
+      box-shadow: 0 4px 16px rgba(110, 53, 24, 0.08);
+    }
+
+    .delivery-address-card.is-primary:hover {
+      border-color: #c99a74;
+      border-left-color: #6e3518;
+      box-shadow: 0 6px 18px rgba(110, 53, 24, 0.11);
+    }
+
+    .delivery-address-card.is-primary .delivery-address-meta {
+      border-top-color: #e9d0ba;
+    }
+
+    .delivery-address-card.is-primary .addr-tag-primary {
+      background: #6e3518;
+      color: #ffffff;
+    }
+
+    .delivery-address-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .delivery-address-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .addr-tag-primary {
+      background: #f6e8df;
+      color: #6e3518;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+    }
+
+    .addr-tag-sheet {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #2e7d32;
+      background: rgba(46, 125, 50, 0.08);
+      padding: 3px 8px;
+    }
+
+    .addr-tag-local {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #8c532b;
+      background: rgba(140, 83, 43, 0.1);
+      padding: 3px 8px;
+    }
+
+    .delivery-address-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-addr-mini {
+      background: #ffffff;
+      border: 1px solid #e7d9ce;
+      color: #2a2e34;
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-addr-mini:hover {
+      border-color: #6e3518;
+      color: #6e3518;
+    }
+
+    .btn-addr-make-primary {
+      background: #fffaf5;
+      border-color: #ba8c63;
+      color: #6e3518;
+    }
+
+    .btn-addr-make-primary:hover {
+      background: #6e3518;
+      border-color: #6e3518;
+      color: #ffffff;
+    }
+
+    .btn-addr-delete {
+      background: #fff8f6;
+      border-color: #e6c6be;
+      color: #b53d24;
+    }
+
+    .btn-addr-delete:hover {
+      background: #b53d24;
+      border-color: #b53d24;
+      color: #ffffff;
+    }
+
+    .delivery-address-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0;
+    }
+
+    .delivery-address-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #22252a;
+      font-weight: 500;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .delivery-address-line svg {
+      color: #6e3518;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .delivery-address-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-top: 8px;
+      border-top: 1px solid #efe4da;
+      font-size: 0.75rem;
+      color: #555b63;
+    }
+
+    .delivery-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .delivery-meta-item svg {
+      color: #6e3518;
+      flex-shrink: 0;
+    }
+
+    .address-empty-state {
+      background: #fbf7f4;
+      border: 1px dashed #d8c6b8;
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .address-empty-icon {
+      width: 48px;
+      height: 48px;
+      background: #f6e8df;
+      color: #6e3518;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .address-empty-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0;
+    }
+
+    .address-empty-desc {
+      font-size: 0.8rem;
+      color: #555b63;
+      line-height: 1.5;
+      max-width: 430px;
+      margin: 0 0 6px;
+    }
+
+    .address-empty-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 860px) {
+      .profile-dashboard-wrapper {
+        margin: 14px auto 26px;
+        padding: 0 12px;
+      }
+      .profile-dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .profile-sidebar-card, .profile-main-card {
+        height: auto;
+      }
+      .profile-stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .account-field-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .profile-main-card {
+        padding: 16px 14px;
+      }
+      .profile-wishlist-grid-view {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-dashboard-wrapper {
+        margin: 10px auto 24px;
+        padding: 0 10px;
+      }
+      .profile-sidebar-card {
+        padding: 18px 14px;
+      }
+      .profile-main-card {
+        padding: 14px 12px;
+      }
+      .main-card-top-row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .main-card-heading {
+        font-size: 1.25rem;
+      }
+      .account-details-subcard,
+      .saved-items-subcard,
+      .addresses-subcard {
+        padding: 14px 12px;
+      }
+      .addresses-subcard-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .btn-add-new-addr {
+        width: 100%;
+        justify-content: center;
+      }
+      .personal-details-overlay {
+        padding: 10px;
+      }
+      .personal-details-modal-box {
+        padding: 20px 16px;
+      }
+      .details-subtitle {
+        margin-bottom: 14px;
+      }
+      .details-field {
+        margin-bottom: 10px;
+        gap: 4px;
+      }
+      .details-label-row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn-location-action {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Personal Details Modal Styles */
+    .personal-details-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 16, 20, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .personal-details-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .personal-details-modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 0; /* Corner shape: Crisp architectural corners */
+      padding: 32px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+      position: relative;
+      transform: scale(0.96);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid #dcdfe4;
+      max-height: 90vh;
+      overflow-y: auto;
+      /* Completely hide scrollbars across all modern browsers */
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+    }
+
+    .personal-details-modal-box::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+      width: 0;
+      height: 0;
+    }
+
+    .personal-details-overlay.active .personal-details-modal-box {
+      transform: scale(1);
+    }
+
+    .details-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .details-heading {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0;
+    }
+
+    .details-close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #8c867a;
+      line-height: 1;
+      padding: 4px;
+      border-radius: 0;
+      transition: color 0.2s;
+    }
+
+    .details-close-btn:hover {
+      color: #14171c;
+    }
+
+    .details-subtitle {
+      font-size: 0.85rem;
+      color: #7b8089;
+      margin: 0 0 20px;
+    }
+
+    .details-field {
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .details-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #3b3f46;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .details-field input,
+    .details-field textarea {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border: 1px solid #dcdfe4;
+      border-radius: 0;
+      background: #fafbfc;
+      color: #14171c;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .details-field textarea {
+      resize: vertical;
+      min-height: 58px;
+      line-height: 1.45;
+    }
+
+    .details-field input:focus,
+    .details-field textarea:focus {
+      border-color: #14171c;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(20, 23, 28, 0.08);
+    }
+
+    .details-field input.input-readonly {
+      background: #f1f2f4;
+      color: #6c727c;
+      cursor: not-allowed;
+    }
+
+    .details-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .details-row-2 .details-field label {
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 480px) {
+      .details-row-2 {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    .btn-save-details {
+      width: 100%;
+      padding: 12px 0;
+      background: #14171c;
+      color: #ffffff;
+      border: none;
+      border-radius: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+
+    .btn-save-details:hover {
+      background: #2a2e36;
+    }
+
+    .btn-save-details:disabled {
+      background: #8c9199;
+      cursor: not-allowed;
+    }
+
+    .details-save-status {
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 10px;
+      min-height: 20px;
+      color: #2e7d32;
+      font-weight: 500;
+    }
+
+    /* Location Picker & Map Card Styles */
+    .details-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-location-action {
+      background: transparent;
+      border: none;
+      color: #123A27;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 4px;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .btn-location-action:hover {
+      color: #9f6e3c;
+      transform: translateY(-1px);
+    }
+
+    .details-input-action-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .details-input-action-wrapper input {
+      width: 100%;
+      padding-right: 44px !important;
+      box-sizing: border-box;
+    }
+
+    .btn-input-location-icon {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #123A27;
+      width: 34px;
+      height: 34px;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 2;
+    }
+
+    .btn-input-location-icon:hover {
+      background: #eef3ef;
+      color: #9f6e3c;
+    }
+
+    .location-picker-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 16, 20, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100010;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .location-picker-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .location-picker-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 530px;
+      border-radius: 0;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid #dcdfe4;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: locCardIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes locCardIn {
+      from { transform: scale(0.95) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .loc-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid #f0f2f5;
+      background: #fafbfc;
+    }
+
+    .loc-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #14171c;
+      margin: 0 0 3px;
+    }
+
+    .loc-card-desc {
+      font-size: 0.8rem;
+      color: #7b8089;
+      margin: 0;
+    }
+
+    .loc-card-close-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #8c867a;
+      line-height: 1;
+      padding: 0 4px;
+      transition: color 0.2s;
+    }
+
+    .loc-card-close-btn:hover {
+      color: #14171c;
+    }
+
+    .loc-toolbar {
+      display: flex;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #ffffff;
+      border-bottom: 1px solid #f0f2f5;
+    }
+
+    .loc-search-box {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .loc-search-icon {
+      position: absolute;
+      left: 10px;
+      color: #8c9199;
+      pointer-events: none;
+    }
+
+    .loc-search-box input {
+      width: 100%;
+      padding: 8px 65px 8px 32px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      border: 1px solid #dcdfe4;
+      background: #fafbfc;
+      border-radius: 0;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .loc-search-box input:focus {
+      border-color: #123A27;
+      background: #ffffff;
+    }
+
+    .btn-loc-search {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #14171c;
+      color: #ffffff;
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 0;
+    }
+
+    .btn-loc-gps {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eef3ef;
+      color: #123A27;
+      border: 1px solid rgba(18, 58, 39, 0.2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      border-radius: 0;
+    }
+
+    .btn-loc-gps:hover {
+      background: #123A27;
+      color: #ffffff;
+    }
+
+    .loc-map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      background: #e5e3df;
+    }
+
+    .loc-interactive-map {
+      width: 100%;
+      height: 100%;
+    }
+
+    .loc-interactive-map .leaflet-control-attribution {
+      display: none !important;
+    }
+
+    .loc-address-box {
+      padding: 12px 18px;
+      background: #fafbfc;
+      border-top: 1px solid #f0f2f5;
+      border-bottom: 1px solid #f0f2f5;
+    }
+
+    .loc-addr-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #7b8089;
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .loc-addr-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #14171c;
+      line-height: 1.35;
+      min-height: 22px;
+    }
+
+    .loc-addr-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .loc-chip {
+      font-size: 0.74rem;
+      background: #ffffff;
+      border: 1px solid #dcdfe4;
+      padding: 3px 8px;
+      color: #3b3f46;
+      font-weight: 500;
+    }
+
+    .loc-card-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #ffffff;
+    }
+
+    .btn-loc-cancel {
+      background: transparent;
+      border: 1px solid #dcdfe4;
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      border-radius: 0;
+    }
+
+    .btn-loc-cancel:hover {
+      background: #f5f5f5;
+    }
+
+    .btn-loc-apply {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #123A27;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 0;
+      transition: background 0.2s;
+    }
+
+    .btn-loc-apply:hover {
+      background: #0d2c1d;
+    }
+
+    .custom-map-pin-wrap {
+      background: transparent;
+      border: none;
+    }
+
+    .custom-map-pin {
+      position: relative;
+      width: 34px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+
+    .custom-map-pin svg {
+      position: relative;
+      z-index: 1;
+      display: block;
+    }
+
+    .map-pin-pulse {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(18, 58, 39, 0.4);
+      pointer-events: none;
+      animation: pinPulse 1.8s infinite ease-out;
+    }
+
+    @keyframes pinPulse {
+      0% { transform: translateX(-50%) scale(0.5); opacity: 1; }
+      100% { transform: translateX(-50%) scale(2.4); opacity: 0; }
+    }
+
+    /* Wide Action Pill Button */
+    .btn-main-pill-action {
+      width: 100%;
+      border: 1px solid #14171c;
+      background: transparent;
+      color: #14171c;
+      padding: 10px 0;
+      border-radius: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: block;
+    }
+
+    .btn-main-pill-action:hover {
+      background: #14171c;
+      color: #ffffff;
+    }
+
+
+  </style>
+</head>
+<body>
+  <aside class="announcement-bar" aria-label="Store Announcements">
+    <div class="announcement-inner">
+      <div class="announcement-message-slider">
+        <div class="announcement-message active">
+          <span><svg class="announcement-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg> 100% Sustainably Sourced Full-Grain Leather &bull; Lifetime Stitch Guarantee</span>
+        </div>
+        <div class="announcement-message">
+          <span><svg class="announcement-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12V8H4v4"/><path d="M2 12h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8Z"/><path d="M12 22V8"/><path d="M12 8a3 3 0 1 0-3-3c2 0 3 3 3 3Z"/><path d="M12 8a3 3 0 1 1 3-3c-2 0-3 3-3 3Z"/></svg> Complimentary Handcrafted Dust Bag &amp; Luxury Box with Every Order</span>
+        </div>
+        <div class="announcement-message">
+          <span><svg class="announcement-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Complimentary Nationwide Express Delivery on Orders Over &#8377;12,000</span>
+        </div>
+      </div>
+
+      <div class="announcement-currency">
+        <span style="font-size: 0.68rem; opacity: 0.78; text-transform: uppercase; letter-spacing: 0.08em;">Region:</span>
+        <select id="currencySelect" class="currency-select" aria-label="Select Currency">
+          <option value="INR">INR (&#8377;)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (&euro;)</option>
+          <option value="GBP">GBP (&pound;)</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Mobile Hamburger -->
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <!-- Desktop Nav Menu (Left - Maisoli Editorial Alignment) -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-menu">
+          <li class="nav-item has-dropdown">
+            <a href="collections.html" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              <span>Collection</span>
+              <svg class="nav-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <ul class="nav-dropdown-menu" role="menu" aria-label="Collection Categories">
+              <li><a href="collections.html?col=mens" class="nav-dropdown-item">Men's</a></li>
+              <li><a href="collections.html?col=ladies" class="nav-dropdown-item">Women's</a></li>
+              <li><a href="collections.html?col=essentials" class="nav-dropdown-item">Everyday Essentials</a></li>
+              <li><a href="collections.html?col=travel" class="nav-dropdown-item">Travel</a></li>
+            </ul>
+          </li>
+          <li><a href="lookbook.html" class="nav-link">Lookbook</a></li>
+          <li><a href="orders.html" class="nav-link">Orders</a></li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+              <span>More</span>
+              <svg class="nav-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="nav-dropdown-menu" role="menu" aria-label="More Pages">
+              <li><a href="about.html" class="nav-dropdown-item">About Us</a></li>
+              <li><a href="reviews.html" class="nav-dropdown-item">Reviews</a></li>
+              <li><a href="contact.html" class="nav-dropdown-item">Contact</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Brand Logo (Center) -->
+      <a href="index.html" class="brand-logo-wrap" aria-label="De Degree Luxury Home">
+        <img src="logo-black-trimmed.png?v=3.0" alt="De Degree Luxury Leather Logo" class="brand-logo-img">
+      </a>
+
+      <!-- Header Actions (Right) -->
+      <div class="header-actions">
+        <button class="action-btn" id="searchTriggerBtn" aria-label="Search Catalog" title="Search">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </button>
+
+        <button class="action-btn" id="loginTriggerBtn" aria-label="Client Account" title="Sign In / Account">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+          </svg>
+        </button>
+
+        <button class="action-btn" id="wishlistTriggerBtn" aria-label="Wishlist" title="Saved Bags">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          </svg>
+          <span class="cart-count-badge" id="wishlistCountBadge">0</span>
+        </button>
+
+        <button class="action-btn" id="cartTriggerBtn" aria-label="Shopping Bag" title="Shopping Bag">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span class="cart-count-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Profile Dashboard -->
+  <main class="profile-dashboard-wrapper">
+    <!-- Locked Access Gate (Shown if signed out or locked) -->
+    <div id="viewLockedGate" class="profile-locked-card" style="display: none;">
+      <div class="locked-icon-shield">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <span class="locked-badge">Access Locked</span>
+      <h2 class="locked-title">Account Access Locked</h2>
+      <p class="locked-desc">You are currently signed out of your De Degree account. For your security and privacy, this dashboard is locked. Please sign in to access your profile, saved pieces, and commissions.</p>
+      <div class="locked-actions">
+        <a href="index.html?login=open" class="btn-unlock-login">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          Sign In / Unlock
+        </a>
+        <a href="index.html" class="btn-return-home">Return to Home</a>
+      </div>
+    </div>
+
+    <!-- Logged In View -->
+    <div id="viewLoggedIn" class="profile-dashboard-grid" style="display: none;">
+
+      <!-- Left Sidebar Card -->
+      <aside class="profile-sidebar-card">
+        <div class="sidebar-user-header">
+          <div class="sidebar-avatar-ring">
+            <div id="profileHeroBadge" class="sidebar-avatar-badge" aria-label="User Avatar">
+              <span id="profileHeroInitial" class="sidebar-avatar-initial">A</span>
+            </div>
+          </div>
+          <h2 class="sidebar-user-name" id="userDisplayName">Arpan Nazir</h2>
+          <p class="sidebar-user-email">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span id="userBioLine">arpannazir694@gmail.com</span>
+          </p>
+
+          <button type="button" class="btn-edit-profile-pill" id="editProfileBtn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+            </svg>
+            Edit Profile
+          </button>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar-nav-container" aria-label="Profile navigation">
+          <ul class="sidebar-nav-list">
+            <li class="sidebar-nav-item active" id="tabNavProfile">
+              <button type="button" class="sidebar-nav-link" id="navLinkProfile">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>My Profile</span>
+              </button>
+            </li>
+            <li class="sidebar-nav-item" id="tabNavAddresses">
+              <button type="button" class="sidebar-nav-link" id="navLinkAddresses">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Addresses</span>
+              </button>
+            </li>
+            <li class="sidebar-nav-item" id="tabNavOrders">
+              <a href="orders.html" class="sidebar-nav-link" id="navLinkOrders">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>My Orders</span>
+              </a>
+            </li>
+            <li class="sidebar-nav-item" id="tabNavSaved">
+              <button type="button" class="sidebar-nav-link" id="navLinkSaved">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span>Saved Items</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Sign Out Button -->
+        <div class="sidebar-signout-wrap">
+          <button type="button" class="btn-sidebar-signout" id="profileLogoutBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Card -->
+      <section class="profile-main-card">
+        <!-- Main Card Header -->
+        <div class="main-card-top-row">
+          <div class="main-card-title-group">
+            <h1 class="main-card-heading" id="mainSectionHeading">My Profile</h1>
+          </div>
+          <button type="button" class="btn-main-personal-details" id="personalDetailsTriggerBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Personal Details</span>
+          </button>
+        </div>
+
+        <!-- 3 Stat Metric Cards -->
+        <div class="profile-stats-grid">
+          <!-- Stat 1: Saved Items -->
+          <div class="stat-metric-card" id="statSavedBtn" role="button" tabindex="0">
+            <div class="stat-icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <div class="stat-info-wrap">
+              <span class="stat-big-num" id="savedPiecesCount">3</span>
+              <span class="stat-label-text">Saved Items</span>
+            </div>
+          </div>
+
+          <!-- Stat 2: Orders -->
+          <a href="orders.html" class="stat-metric-card" id="statOrdersBtn">
+            <div class="stat-icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <div class="stat-info-wrap">
+              <span class="stat-big-num" id="ordersCount">1</span>
+              <span class="stat-label-text">Orders</span>
+            </div>
+          </a>
+
+          <!-- Stat 3: Wishlist -->
+          <div class="stat-metric-card" id="statWishlistBtn" role="button" tabindex="0">
+            <div class="stat-icon-circle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <div class="stat-info-wrap">
+              <span class="stat-big-num" id="wishlistStatCount">0</span>
+              <span class="stat-label-text">Wishlist</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Account Details Sub-Card -->
+        <div class="account-details-subcard" id="viewSubcardAccount">
+          <h2 class="account-subcard-title">Account Details</h2>
+          <div class="account-field-list">
+            <div class="account-field-row">
+              <div class="account-field-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Full Name</span>
+              </div>
+              <div class="account-field-val" id="accDetailFullName">Arpan Nazir</div>
+            </div>
+
+            <div class="account-field-row">
+              <div class="account-field-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Email</span>
+              </div>
+              <div class="account-field-val" id="accDetailEmail">arpannazir694@gmail.com</div>
+            </div>
+
+            <div class="account-field-row">
+              <div class="account-field-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Member Since</span>
+              </div>
+              <div class="account-field-val" id="accDetailMemberSince">17 Nov 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Items Sub-Card (Grid of Bags) -->
+        <div class="saved-items-subcard" id="viewSubcardSaved">
+          <div class="saved-items-header">
+            <h2 class="saved-items-title">Saved Items</h2>
+            <button type="button" class="btn-back-to-acc" id="backToProfileBtn">Back to Profile</button>
+          </div>
+          <div class="profile-wishlist-grid-view" id="profileWishlistGrid">
+            <!-- Dynamically populated pieces -->
+          </div>
+        </div>
+
+        <!-- Delivery Addresses Sub-Card (Fetched from Google Sheet "Delivery Address") -->
+        <div class="addresses-subcard" id="viewSubcardAddresses">
+          <div class="addresses-subcard-header">
+            <div class="addresses-header-info">
+              <h2 class="addresses-subcard-title">Saved Delivery Address</h2>
+              <p class="addresses-subcard-subtitle">
+                <span>Delivery details for</span>
+                <strong id="addrQueryEmail">arpannazir694@gmail.com</strong>
+              </p>
+            </div>
+            <div class="addresses-header-actions">
+              <button type="button" class="btn-add-new-addr" id="addNewAddressBtn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Add New Delivery Address</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="addresses-content-body" id="addressesContentContainer">
+            <!-- Dynamically populated from Google Sheet "Delivery Address" -->
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Delivery Address Modal -->
+  <div class="personal-details-overlay" id="personalDetailsOverlay" role="dialog" aria-modal="true" aria-labelledby="detailsHeading">
+    <div class="personal-details-modal-box">
+      <div class="details-modal-header">
+        <h3 id="detailsHeading" class="details-heading">Delivery Address</h3>
+        <button type="button" class="details-close-btn" id="closeDetailsModalBtn" aria-label="Close Modal">&times;</button>
+      </div>
+      <p class="details-subtitle">Update your delivery contact &amp; shipping address.</p>
+
+      <form id="personalDetailsForm">
+        <div class="details-field">
+          <label for="detFullName">Full Name</label>
+          <input type="text" id="detFullName" required placeholder="Your full name">
+        </div>
+
+        <div class="details-field">
+          <label for="detEmail">Email Address</label>
+          <input type="email" id="detEmail" readonly class="input-readonly">
+        </div>
+
+        <div class="details-row-2">
+          <div class="details-field">
+            <label for="detPhone">Phone Number</label>
+            <input type="tel" id="detPhone" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="details-field">
+            <label for="detAltPhone">Alternative Phone Number</label>
+            <input type="tel" id="detAltPhone" placeholder="+91 98765 00000">
+          </div>
+        </div>
+
+        <div class="details-field">
+          <div class="details-label-row">
+            <label for="detAddress">Street / Delivery Address</label>
+            <button type="button" class="btn-location-action" id="openLocationMapBtn" title="Choose on Map / Detect Location">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Choose on Map</span>
+            </button>
+          </div>
+          <div class="details-input-action-wrapper">
+            <input type="text" id="detAddress" placeholder="Flat, building, street, area">
+            <button type="button" class="btn-input-location-icon" id="inputLocationPinBtn" title="Choose on Map / Detect Location" aria-label="Choose on Map">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="details-field">
+          <label for="detFullAddress">Full Address</label>
+          <textarea id="detFullAddress" rows="2" placeholder="Full address auto-fills when selected on map"></textarea>
+        </div>
+
+        <div class="details-row-2">
+          <div class="details-field">
+            <label for="detCity">City</label>
+            <input type="text" id="detCity" placeholder="Kolkata">
+          </div>
+          <div class="details-field">
+            <label for="detPincode">Pincode</label>
+            <input type="text" id="detPincode" placeholder="700001">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-save-details" id="saveDetailsSubmitBtn">
+          <span>Save Delivery Address</span>
+        </button>
+        <div id="detailsSaveStatus" class="details-save-status"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Delivery Location Map Modal -->
+  <div class="location-picker-overlay" id="locationPickerOverlay" role="dialog" aria-modal="true" aria-labelledby="locMapHeading">
+    <div class="location-picker-card">
+      <div class="loc-card-header">
+        <div class="loc-card-title-group">
+          <h3 id="locMapHeading" class="loc-card-title">Select Delivery Location</h3>
+          <p class="loc-card-desc">Click or drag pin to auto-fill address, full address, city and pincode</p>
+        </div>
+        <button type="button" class="loc-card-close-btn" id="closeLocMapBtn" aria-label="Close Map">&times;</button>
+      </div>
+
+      <!-- Search & GPS Toolbar -->
+      <div class="loc-toolbar">
+        <div class="loc-search-box">
+          <svg class="loc-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="locSearchInput" placeholder="Search area, landmark or street...">
+          <button type="button" id="locSearchBtn" class="btn-loc-search">Find</button>
+        </div>
+        <button type="button" id="locGpsBtn" class="btn-loc-gps" title="Detect current GPS position">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+          </svg>
+          <span>Use GPS</span>
+        </button>
+      </div>
+
+      <!-- Map Viewport -->
+      <div class="loc-map-wrapper">
+        <div id="locInteractiveMap" class="loc-interactive-map"></div>
+      </div>
+
+      <!-- Live Address Preview -->
+      <div class="loc-address-box">
+        <div class="loc-addr-label">Selected Address:</div>
+        <div class="loc-addr-text" id="locSelectedAddressText">Click on map or use GPS to select location...</div>
+        <div class="loc-addr-chips">
+          <span class="loc-chip" id="locChipCity">City: --</span>
+          <span class="loc-chip" id="locChipPincode">Pincode: --</span>
+          <span class="loc-chip" id="locChipState">State: --</span>
+        </div>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="loc-card-footer">
+        <button type="button" class="btn-loc-cancel" id="cancelLocMapBtn">Cancel</button>
+        <button type="button" class="btn-loc-confirm" id="confirmLocMapBtn">
+          <span>Confirm & Auto-Fill</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- ==========================================
+       CART DRAWER (CURATED SHOPPING BAG)
+       ========================================== -->
+    <!-- ==========================================
+       CART DRAWER (CURATED SHOPPING BAG)
+       ========================================== -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+    <aside class="cart-drawer" aria-label="Shopping Bag">
+      <div class="cart-drawer-header">
+        <div class="cart-drawer-title-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <h3 class="cart-drawer-title">SHOPPING BAG <span class="cart-count-pill" id="cartHeaderCount">0</span></h3>
+        </div>
+        <button type="button" class="cart-close-btn" id="cartCloseBtn" aria-label="Close Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-drawer-items" id="cartItemsContainer"></div>
+      <div class="cart-drawer-footer" id="cartDrawerFooter">
+        <div class="cart-subtotal-row">
+          <span class="cart-subtotal-label">Total Pieces</span>
+          <span class="cart-subtotal-val" id="cartTotalDisplay">0 Pieces</span>
+        </div>
+        <button type="button" class="cart-checkout-btn" id="cartCheckoutBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>PROCEED TO SECURE CHECKOUT</span>
+        </button>
+        <button type="button" class="btn-cart-clear-all" id="cartClearAllBtn">Clear Shopping Bag</button>
+      </div>
+    </aside>
+  </div>
+
+
+  <div class="wishlist-drawer-overlay" id="wishlistDrawerOverlay">
+    <aside class="wishlist-drawer" aria-label="My Wishlist">
+      <div class="wishlist-drawer-header">
+        <h3 class="wishlist-drawer-title">My Wishlist <span class="wishlist-counter-pill" id="wishlistHeaderCount">0</span></h3>
+        <button class="wishlist-close-btn" id="wishlistCloseBtn" aria-label="Close Wishlist">&times;</button>
+      </div>
+      <div class="wishlist-drawer-items" id="wishlistItemsContainer"></div>
+      <div class="wishlist-drawer-footer" id="wishlistDrawerFooter" style="display: none;">
+        <button type="button" class="btn-wishlist-add-all" id="wishlistMoveAllBtn" title="Move all items to your bag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>MOVE ALL ITEMS TO BAG</span>
+        </button>
+        <button type="button" class="btn-wishlist-clear-all" id="wishlistClearAllBtn" title="Clear all saved pieces">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          <span>CLEAR ALL</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal-overlay" id="searchModalOverlay">
+    <div class="search-modal-inner">
+      <div class="search-input-row">
+        <input type="text" id="searchMainInput" class="search-main-input" placeholder="Search collections, bags, belts, wallets, hues..." autocomplete="off">
+        <button class="search-close-btn" id="searchCloseBtn" aria-label="Close Search">&times;</button>
+      </div>
+      <div class="search-results-container" id="searchResultsContainer"></div>
+    </div>
+  </div>
+
+  <div class="mobile-nav-overlay" id="mobileNavDrawer">
+    <div class="mobile-nav-content">
+      <div class="mobile-nav-header">
+        <img src="logo-black.png?v=3.0" alt="De Degree" style="height:32px;">
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close Navigation">&times;</button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="collections.html">Capsule Collections</a></li>
+        <li><a href="lookbook.html">Editorial Lookbook</a></li>
+        <li><a href="about.html">About The House</a></li>
+        <li><a href="reviews.html">Patron Reviews</a></li>
+        <li><a href="orders.html">Orders & Tracking</a></li>
+        <li><a href="contact.html">Concierge & Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- Core App Scripts -->
+  <script src="app.js?v=25.0"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const viewLoggedIn = document.getElementById('viewLoggedIn');
+      const viewLockedGate = document.getElementById('viewLockedGate');
+      const userName = document.getElementById('userDisplayName');
+      const userBio = document.getElementById('userBioLine');
+      const profileHeroBadge = document.getElementById('profileHeroBadge');
+      const profileHeroInitial = document.getElementById('profileHeroInitial');
+      const logoutBtn = document.getElementById('profileLogoutBtn');
+      const savedCountElem = document.getElementById('savedPiecesCount');
+      const ordersCountElem = document.getElementById('ordersCount');
+      const wishlistStatCount = document.getElementById('wishlistStatCount');
+      const wishlistGrid = document.getElementById('profileWishlistGrid');
+      const statSavedBtn = document.getElementById('statSavedBtn');
+      const statWishlistBtn = document.getElementById('statWishlistBtn');
+      const editProfileBtn = document.getElementById('editProfileBtn');
+      const personalDetailsBtn = document.getElementById('personalDetailsTriggerBtn');
+      const accDetailFullName = document.getElementById('accDetailFullName');
+      const accDetailEmail = document.getElementById('accDetailEmail');
+      const accDetailMemberSince = document.getElementById('accDetailMemberSince');
+      const mainSectionHeading = document.getElementById('mainSectionHeading');
+      const profileStatsGrid = document.querySelector('.profile-stats-grid');
+      const viewSubcardAccount = document.getElementById('viewSubcardAccount');
+      const viewSubcardSaved = document.getElementById('viewSubcardSaved');
+      const viewSubcardAddresses = document.getElementById('viewSubcardAddresses');
+      const backToProfileBtn = document.getElementById('backToProfileBtn');
+      const addNewAddressBtn = document.getElementById('addNewAddressBtn');
+      const addrQueryEmail = document.getElementById('addrQueryEmail');
+      const addressesContentContainer = document.getElementById('addressesContentContainer');
+      const tabNavProfile = document.getElementById('tabNavProfile');
+      const tabNavAddresses = document.getElementById('tabNavAddresses');
+      const tabNavOrders = document.getElementById('tabNavOrders');
+      const tabNavSaved = document.getElementById('tabNavSaved');
+      const navLinkProfile = document.getElementById('navLinkProfile');
+      const navLinkAddresses = document.getElementById('navLinkAddresses');
+      const navLinkSaved = document.getElementById('navLinkSaved');
+
+      // Luxury Monogram Initial Badge helper (names' first letter instead of photo)
+      const applyProfileAvatar = (name, email) => {
+        const displayName = (name || (email ? email.split('@')[0] : '') || 'Member').trim();
+        const initial = displayName.charAt(0).toUpperCase() || 'U';
+        if (profileHeroInitial) {
+          profileHeroInitial.textContent = initial;
+        }
+      };
+
+      const applyProfilePhoto = (photoUrl) => {
+        applyProfileAvatar(userName ? userName.textContent : '', userBio ? userBio.textContent : '');
+      };
+
+      const ATELIER_COLLECTION_PIECES = [
+        {
+          id: 'deg-col-1',
+          title: 'Beige Canvas Tote Bag with Brown Leather Trims',
+          image: 'bag-tote.png'
+        },
+        {
+          id: 'deg-col-2',
+          title: 'Beige Canvas Messenger Bag with Brown Leather Flap',
+          image: 'bag-messenger.png'
+        },
+        {
+          id: 'deg-col-3',
+          title: 'Tan Brown Leather Document Folder with Wrap-Around Strap',
+          image: 'bag-folder.png'
+        }
+      ];
+
+      const renderWishlistGrid = () => {
+        let wishlistItems = [];
+        
+        let savedIds = [];
+        try {
+          const rawWishlist = JSON.parse(localStorage.getItem('degree_wishlist') || '[]');
+          savedIds = (Array.isArray(rawWishlist) ? rawWishlist : Array.from(rawWishlist)).filter(id => id !== 'deg-02');
+        } catch(e) {}
+
+        const allKnownProducts = [
+          ...ATELIER_COLLECTION_PIECES,
+          ...(window.DegreeState && window.DegreeState.products ? window.DegreeState.products : [])
+        ];
+
+        if (savedIds.length > 0) {
+          wishlistItems = savedIds.map(id => allKnownProducts.find(p => p.id === id)).filter(Boolean);
+        }
+
+        if (wishlistItems.length === 0) {
+          wishlistItems = [...ATELIER_COLLECTION_PIECES];
+        }
+
+        const count = wishlistItems.length;
+        if (savedCountElem) savedCountElem.textContent = count;
+        if (wishlistStatCount) wishlistStatCount.textContent = '0';
+        const wishBadge = document.getElementById('wishlistCountBadge');
+        if (wishBadge) wishBadge.textContent = count;
+
+        if (!wishlistGrid) return;
+
+        wishlistGrid.innerHTML = wishlistItems.map(item => `
+          <a href="collections.html" class="profile-bag-tile" title="${item.title || item.name || 'Saved Piece'}">
+            <img src="${item.image || (item.images && item.images[0]) || 'bag-tote.png'}" alt="${item.title || item.name || 'Piece'}" onerror="this.onerror=null;this.src='bag-tote.png'" loading="lazy">
+            <div class="profile-bag-tooltip">${item.title || item.name || 'Saved Bag'}</div>
+          </a>
+        `).join('');
+      };
+
+      const updateUI = () => {
+        let user = null;
+        try {
+          const savedVIP = localStorage.getItem('degree_vip_user');
+          if (savedVIP) {
+            user = JSON.parse(savedVIP);
+          }
+        } catch(e) {}
+
+        // Protected Profile: If not logged in, lock screen and redirect
+        if (!user || !user.email) {
+          try {
+            sessionStorage.setItem('degree_open_login', '1');
+          } catch(e) {}
+          if (viewLoggedIn) viewLoggedIn.style.display = 'none';
+          if (viewLockedGate) viewLockedGate.style.display = 'flex';
+          window.location.replace('index.html?login=open');
+          return;
+        }
+
+        if (viewLockedGate) viewLockedGate.style.display = 'none';
+        if (viewLoggedIn) viewLoggedIn.style.display = 'grid';
+
+        const currentName = user.name || 'Arpan Nazir';
+        const currentEmail = user.email || 'arpannazir694@gmail.com';
+        const currentMemberSince = user.memberSince || '17 Nov 2026';
+
+        if (userName) userName.textContent = currentName;
+        if (userBio) userBio.textContent = currentEmail;
+        if (accDetailFullName) accDetailFullName.textContent = currentName;
+        if (accDetailEmail) accDetailEmail.textContent = currentEmail;
+        if (accDetailMemberSince) accDetailMemberSince.textContent = currentMemberSince;
+
+        applyProfileAvatar(currentName, currentEmail);
+        renderWishlistGrid();
+
+        // Update circular avatar in header to monogram initial badge
+        const loginBtn = document.getElementById('loginTriggerBtn');
+        if (loginBtn) {
+          const headerInitial = (currentName || currentEmail || 'Member').trim().charAt(0).toUpperCase() || 'U';
+          loginBtn.innerHTML = `
+            <span class="header-vip-avatar" style="width:22px;height:22px;border-radius:50%;background:transparent;color:#0d0f12;border:1.5px solid #0d0f12;display:inline-flex;align-items:center;justify-content:center;font-size:0.92rem;font-weight:600;line-height:1;">${headerInitial}</span>
+          `;
+        }
+      };
+
+      // Initial render
+      updateUI();
+      setTimeout(renderWishlistGrid, 400);
+
+      // Tab Switching & Google Sheet "Delivery Address" Lookup
+      const DELIVERY_SHEET_ID = '1aoEShi1TG1AywRu9wl8NB_zpt7YAgkJrTivOowEA_JQ';
+      const DELIVERY_SHEET_TAB = 'Delivery Address';
+      const ADDRESS_POLL_INTERVAL_MS = 5000;
+      let cachedSheetAddressState = null;
+      let addressPollTimer = null;
+      let isAddressFetching = false;
+      let lastAddressFingerprint = '';
+      let pendingSheetWriteUntil = 0;
+
+      // Ensure no stale delivery address fields remain cached locally
+      try {
+        const rawVipCleanup = localStorage.getItem('degree_vip_user');
+        if (rawVipCleanup) {
+          const vipObj = JSON.parse(rawVipCleanup);
+          const staleKeys = ['phone', 'altPhone', 'address', 'fullAddress', 'city', 'pincode', 'packedAddress'];
+          if (staleKeys.some(k => k in vipObj)) {
+            staleKeys.forEach(k => { delete vipObj[k]; });
+            localStorage.setItem('degree_vip_user', JSON.stringify(vipObj));
+          }
+        }
+      } catch (e) {}
+
+      const escapeHtml = (str) => {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      };
+
+      const getActiveVIPUser = () => {
+        try {
+          const raw = localStorage.getItem('degree_vip_user');
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      };
+
+      const cleanSingleLineVal = (val) => {
+        return String(val == null ? '' : val)
+          .replace(/\r?\n+/g, ', ')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      };
+
+      // Pack all delivery fields (A to Z) into a single structured cell string
+      const buildPackedDeliveryAddress = (data) => {
+        if (!data) return '';
+        const entries = [
+          ['Name', cleanSingleLineVal(data.name)],
+          ['Phone', cleanSingleLineVal(data.phone)],
+          ['Alt Phone', cleanSingleLineVal(data.altPhone)],
+          ['Street', cleanSingleLineVal(data.address)],
+          ['Full Address', cleanSingleLineVal(data.fullAddress)],
+          ['City', cleanSingleLineVal(data.city)],
+          ['Pincode', cleanSingleLineVal(data.pincode)]
+        ];
+        return entries
+          .filter(([, val]) => Boolean(val))
+          .map(([label, val]) => `${label}: ${val}`)
+          .join('\n');
+      };
+
+      // Parse single-cell structured address back into individual fields
+      const parsePackedDeliveryAddress = (rawCell) => {
+        const result = {
+          name: '',
+          phone: '',
+          altPhone: '',
+          address: '',
+          fullAddress: '',
+          city: '',
+          pincode: '',
+          isStructured: false
+        };
+        const raw = String(rawCell == null ? '' : rawCell).trim();
+        if (!raw) return result;
+
+        // Support JSON-packed cells if ever stored as JSON
+        if (raw.startsWith('{') && raw.endsWith('}')) {
+          try {
+            const obj = JSON.parse(raw);
+            return {
+              name: String(obj.name || '').trim(),
+              phone: String(obj.phone || '').trim(),
+              altPhone: String(obj.altPhone || obj.alternativePhone || '').trim(),
+              address: String(obj.street || obj.streetAddress || obj.address || '').trim(),
+              fullAddress: String(obj.fullAddress || '').trim(),
+              city: String(obj.city || '').trim(),
+              pincode: String(obj.pincode || obj.pin || '').trim(),
+              isStructured: true
+            };
+          } catch (e) {}
+        }
+
+        const keyMap = {
+          'name': 'name',
+          'full name': 'name',
+          'recipient': 'name',
+          'phone': 'phone',
+          'phone number': 'phone',
+          'mobile': 'phone',
+          'alt phone': 'altPhone',
+          'alt. phone': 'altPhone',
+          'alternative phone': 'altPhone',
+          'alternative phone number': 'altPhone',
+          'secondary phone': 'altPhone',
+          'street': 'address',
+          'street address': 'address',
+          'street / delivery address': 'address',
+          'address': 'address',
+          'full address': 'fullAddress',
+          'city': 'city',
+          'pincode': 'pincode',
+          'pin': 'pincode',
+          'pin code': 'pincode',
+          'postal code': 'pincode',
+          'zip': 'pincode'
+        };
+
+        const lines = raw.split(/\r?\n/);
+        let matchedAnyKey = false;
+        let lastKey = null;
+
+        lines.forEach(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return;
+          const m = trimmed.match(/^([A-Za-z0-9 .\/]+?)\s*:\s*(.*)$/);
+          if (m) {
+            const normKey = m[1].trim().toLowerCase();
+            const mapped = keyMap[normKey];
+            if (mapped) {
+              matchedAnyKey = true;
+              lastKey = mapped;
+              const val = m[2].trim();
+              if (val) {
+                result[mapped] = result[mapped] ? `${result[mapped]}, ${val}` : val;
+              }
+              return;
+            }
+          }
+          if (matchedAnyKey && lastKey) {
+            result[lastKey] = result[lastKey] ? `${result[lastKey]}, ${trimmed}` : trimmed;
+          }
+        });
+
+        // Plain unstructured address fallback
+        result.isStructured = matchedAnyKey;
+        if (!matchedAnyKey) {
+          result.fullAddress = raw;
+          result.address = raw;
+        }
+
+        return result;
+      };
+
+      const parseDeliveryAddressGVizObject = (json, targetEmail) => {
+        if (!json || json.status === 'error') {
+          throw new Error((json && json.errors && json.errors[0] && json.errors[0].detailed_message) || 'Sheet query error.');
+        }
+
+        const table = json.table || {};
+        const rows = Array.isArray(table.rows) ? table.rows : [];
+        const cols = Array.isArray(table.cols) ? table.cols : [];
+
+        const mapHeaders = (labels) => {
+          const map = {
+            name: -1,
+            email: -1,
+            address: -1,
+            addressCols: [],
+            fullAddress: -1,
+            phone: -1,
+            altPhone: -1,
+            city: -1,
+            pincode: -1,
+            state: -1,
+            landmark: -1,
+            label: -1
+          };
+
+          labels.forEach((rawLabel, idx) => {
+            const h = String(rawLabel || '').trim().toLowerCase();
+            if (!h) return;
+            if (map.email === -1 && (h.includes('email') || h.includes('mail'))) map.email = idx;
+            else if (map.fullAddress === -1 && h.includes('full') && h.includes('address')) map.fullAddress = idx;
+            else if (h.includes('address') || h.includes('street') || h.includes('location')) {
+              if (map.address === -1) map.address = idx;
+              map.addressCols.push(idx);
+            }
+            else if (map.name === -1 && (h.includes('name') || h.includes('patron') || h.includes('customer'))) map.name = idx;
+            else if (map.altPhone === -1 && (h.includes('alt') || h.includes('secondary')) && (h.includes('phone') || h.includes('mobile') || h.includes('number') || h.includes('contact'))) map.altPhone = idx;
+            else if (map.phone === -1 && (h.includes('phone') || h.includes('mobile') || h.includes('contact') || h.includes('tel'))) map.phone = idx;
+            else if (map.city === -1 && (h.includes('city') || h.includes('town'))) map.city = idx;
+            else if (map.pincode === -1 && (h.includes('pin') || h.includes('zip') || h.includes('postal'))) map.pincode = idx;
+            else if (map.state === -1 && h.includes('state')) map.state = idx;
+            else if (map.landmark === -1 && h.includes('landmark')) map.landmark = idx;
+            else if (map.label === -1 && (h.includes('label') || h.includes('type') || h.includes('tag'))) map.label = idx;
+          });
+          return map;
+        };
+
+        const colLabels = cols.map(c => (c && c.label ? String(c.label).trim() : ''));
+        let colMap = mapHeaders(colLabels);
+        let startRow = 0;
+
+        if (colMap.email === -1 && colMap.address === -1 && rows.length > 0 && rows[0] && rows[0].c) {
+          const row0Vals = rows[0].c.map(c => (c && c.v != null ? String(c.v).trim() : ''));
+          const row0Map = mapHeaders(row0Vals);
+          if (row0Map.email !== -1 || row0Map.address !== -1 || row0Map.name !== -1) {
+            colMap = row0Map;
+            startRow = 1;
+          }
+        }
+
+        // Default fallback matching A: Name, B: Email, C: Address
+        if (colMap.name === -1) colMap.name = 0;
+        if (colMap.email === -1) colMap.email = 1;
+        if (colMap.address === -1) colMap.address = 2;
+        if (colMap.addressCols.length === 0) colMap.addressCols = [colMap.address];
+
+        const normalizedTarget = String(targetEmail || '').trim().toLowerCase();
+        const matchedRows = [];
+        const hasColsHeader = colLabels.some(Boolean);
+
+        for (let i = startRow; i < rows.length; i++) {
+          const row = rows[i];
+          if (!row || !row.c) continue;
+          const cells = row.c.map(c => {
+            if (!c) return '';
+            if (c.f != null && String(c.f).trim() !== '' && typeof c.v === 'number') return String(c.f).trim();
+            return c.v != null ? String(c.v).trim() : '';
+          });
+
+          const rowEmail = (cells[colMap.email] || '').trim().toLowerCase();
+          if (!rowEmail || rowEmail !== normalizedTarget) continue;
+
+          const sheetRow = (startRow === 1) ? (i + 1) : (hasColsHeader ? (i + 2) : (i + 1));
+          const colNameVal = (cells[colMap.name] || '').trim();
+          const colEmailVal = (cells[colMap.email] || '').trim();
+          const colFullAddrVal = colMap.fullAddress !== -1 ? (cells[colMap.fullAddress] || '').trim() : '';
+          const colPhoneVal = colMap.phone !== -1 ? (cells[colMap.phone] || '').trim() : '';
+          const colAltPhoneVal = colMap.altPhone !== -1 ? (cells[colMap.altPhone] || '').trim() : '';
+          const colCityVal = colMap.city !== -1 ? (cells[colMap.city] || '').trim() : '';
+          const colPincodeVal = colMap.pincode !== -1 ? (cells[colMap.pincode] || '').trim() : '';
+          const colStateVal = colMap.state !== -1 ? (cells[colMap.state] || '').trim() : '';
+          const colLandmarkVal = colMap.landmark !== -1 ? (cells[colMap.landmark] || '').trim() : '';
+          const colLabelVal = colMap.label !== -1 ? (cells[colMap.label] || '').trim() : '';
+
+          colMap.addressCols.forEach((addrColIdx, slotPos) => {
+            const rawAddressCell = (cells[addrColIdx] || '').trim();
+            const parsedCell = parsePackedDeliveryAddress(rawAddressCell);
+            const isPrimarySlot = slotPos === 0;
+
+            matchedRows.push({
+              name: parsedCell.name || colNameVal,
+              email: colEmailVal,
+              address: parsedCell.isStructured ? parsedCell.address : (parsedCell.address || rawAddressCell),
+              fullAddress: (isPrimarySlot ? colFullAddrVal : '') || parsedCell.fullAddress || '',
+              phone: (isPrimarySlot ? colPhoneVal : '') || parsedCell.phone || '',
+              altPhone: (isPrimarySlot ? colAltPhoneVal : '') || parsedCell.altPhone || '',
+              city: (isPrimarySlot ? colCityVal : '') || parsedCell.city || '',
+              pincode: (isPrimarySlot ? colPincodeVal : '') || parsedCell.pincode || '',
+              state: isPrimarySlot ? colStateVal : '',
+              landmark: isPrimarySlot ? colLandmarkVal : '',
+              label: isPrimarySlot ? colLabelVal : '',
+              rawCell: rawAddressCell,
+              sheetRow: sheetRow,
+              sheetCol: addrColIdx + 1,
+              slotIndex: slotPos + 1
+            });
+          });
+        }
+
+        const populatedAddresses = matchedRows.filter(item =>
+          Boolean(item.fullAddress || item.address || item.city || item.pincode || item.state || item.landmark)
+        );
+
+        return { matchedRows, populatedAddresses };
+      };
+
+      const parseDeliveryAddressGViz = (rawText, targetEmail) => {
+        const match = rawText.match(/setResponse\(([\s\S]*)\);/);
+        if (!match || !match[1]) {
+          throw new Error('Invalid Google Sheet response format.');
+        }
+        return parseDeliveryAddressGVizObject(JSON.parse(match[1]), targetEmail);
+      };
+
+      const fetchDeliveryAddressesViaJSONP = (email) => {
+        return new Promise((resolve, reject) => {
+          const callbackName = `__degreeAddrCb_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+          const script = document.createElement('script');
+          let settled = false;
+
+          const cleanup = () => {
+            try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          };
+
+          const timer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              reject(new Error('Google Sheet request timed out.'));
+            }
+          }, 8000);
+
+          window[callbackName] = (data) => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              cleanup();
+              try {
+                resolve(parseDeliveryAddressGVizObject(data, email));
+              } catch (parseErr) {
+                reject(parseErr);
+              }
+            }
+          };
+
+          script.src = `https://docs.google.com/spreadsheets/d/${DELIVERY_SHEET_ID}/gviz/tq?tqx=responseHandler:${callbackName}&sheet=${encodeURIComponent(DELIVERY_SHEET_TAB)}&_t=${Date.now()}`;
+          script.onerror = () => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timer);
+              cleanup();
+              reject(new Error('Could not reach Google Sheet.'));
+            }
+          };
+
+          document.head.appendChild(script);
+        });
+      };
+
+      const fetchDeliveryAddressesByEmail = async (email) => {
+        const gvizUrl = `https://docs.google.com/spreadsheets/d/${DELIVERY_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(DELIVERY_SHEET_TAB)}&_t=${Date.now()}`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+        try {
+          const resp = await fetch(gvizUrl, { signal: controller.signal, cache: 'no-store' });
+          clearTimeout(timeoutId);
+
+          if (resp.ok) {
+            const text = await resp.text();
+            return parseDeliveryAddressGViz(text, email);
+          }
+        } catch (fetchErr) {
+          clearTimeout(timeoutId);
+          // Fall through to JSONP (handles file:// or strict CORS origins cleanly)
+        }
+
+        return fetchDeliveryAddressesViaJSONP(email);
+      };
+
+      const renderAddressCardHtml = (item, badgeTitle, statusBadgeText, cardIdx = 0) => {
+        const fullAddressParts = [item.address, item.landmark, item.city, item.state, item.pincode].filter(Boolean);
+        const copyText = item.fullAddress || fullAddressParts.join(', ');
+        const displayAddress = item.fullAddress || item.address || fullAddressParts.join(', ');
+        const showStreetInMeta = Boolean(
+          item.address &&
+          item.fullAddress &&
+          !item.fullAddress.toLowerCase().includes(item.address.toLowerCase())
+        );
+
+        return `
+          <div class="delivery-address-card${cardIdx === 0 ? ' is-primary' : ''}" data-addr-card data-card-index="${cardIdx}">
+            <div class="delivery-address-top">
+              <div class="delivery-address-badges">
+                <span class="addr-tag-primary">${escapeHtml(badgeTitle)}</span>
+                ${statusBadgeText ? `
+                  <span class="addr-tag-sheet">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>${escapeHtml(statusBadgeText)}</span>
+                  </span>
+                ` : ''}
+              </div>
+              <div class="delivery-address-card-actions">
+                ${cardIdx > 0 ? `
+                  <button type="button" class="btn-addr-mini btn-addr-make-primary" data-primary-index="${cardIdx}" title="Set as Primary Delivery Address">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span>Add Primary</span>
+                  </button>
+                ` : ''}
+                <button type="button" class="btn-addr-mini" data-copy-address="${escapeHtml(copyText)}">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copy</span>
+                </button>
+                <button type="button" class="btn-addr-mini" data-edit-index="${cardIdx}">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                  </svg>
+                  <span>Edit</span>
+                </button>
+                <button type="button" class="btn-addr-mini btn-addr-delete" data-delete-index="${cardIdx}" title="Delete this Delivery Address">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                  <span>Delete Address</span>
+                </button>
+              </div>
+            </div>
+
+            <h3 class="delivery-address-name">${escapeHtml(item.name || 'Patron')}</h3>
+
+            <div class="delivery-address-line">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>${escapeHtml(displayAddress)}</span>
+            </div>
+
+            <div class="delivery-address-meta">
+              <span class="delivery-meta-item">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>${escapeHtml(item.email || '')}</span>
+              </span>
+              ${item.phone ? `
+                <span class="delivery-meta-item">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span>${escapeHtml(item.phone)}</span>
+                </span>
+              ` : ''}
+              ${item.altPhone ? `<span class="delivery-meta-item"><strong>Alt Phone:</strong> ${escapeHtml(item.altPhone)}</span>` : ''}
+              ${showStreetInMeta ? `<span class="delivery-meta-item"><strong>Street:</strong> ${escapeHtml(item.address)}</span>` : ''}
+              ${item.city ? `<span class="delivery-meta-item"><strong>City:</strong> ${escapeHtml(item.city)}</span>` : ''}
+              ${item.state ? `<span class="delivery-meta-item"><strong>State:</strong> ${escapeHtml(item.state)}</span>` : ''}
+              ${item.pincode ? `<span class="delivery-meta-item"><strong>PIN:</strong> ${escapeHtml(item.pincode)}</span>` : ''}
+              ${item.landmark ? `<span class="delivery-meta-item"><strong>Landmark:</strong> ${escapeHtml(item.landmark)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      };
+
+      const ADDRESS_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrpMhcWv3KkMgrF1bWz0WwfzkMcLzjZJ9MqJM4xXami27RHm8eNM2ehNbihlrckfN9fg/exec";
+
+      const handleSetPrimaryAddress = (idx) => {
+        const user = getActiveVIPUser();
+        const currentList = (cachedSheetAddressState &&
+          cachedSheetAddressState.result &&
+          Array.isArray(cachedSheetAddressState.result.populatedAddresses))
+          ? [...cachedSheetAddressState.result.populatedAddresses]
+          : [];
+        if (!user || !user.email || idx <= 0 || idx >= currentList.length) return;
+
+        const targetItem = currentList[idx];
+        const primaryItem = currentList[0];
+
+        // Swap target into slot 0 (Primary) and previous primary into target's slot
+        const updatedList = [...currentList];
+        updatedList[0] = {
+          ...targetItem,
+          sheetCol: primaryItem.sheetCol || 3,
+          slotIndex: primaryItem.slotIndex || 1
+        };
+        updatedList[idx] = {
+          ...primaryItem,
+          sheetCol: targetItem.sheetCol || (idx + 3),
+          slotIndex: targetItem.slotIndex || (idx + 1)
+        };
+
+        const nextResult = {
+          matchedRows: updatedList,
+          populatedAddresses: updatedList
+        };
+        cachedSheetAddressState = {
+          email: user.email.toLowerCase(),
+          result: nextResult
+        };
+        lastAddressFingerprint = JSON.stringify(updatedList);
+        pendingSheetWriteUntil = Date.now() + 6500;
+        renderAddressesResult(nextResult, user);
+
+        fetch(ADDRESS_APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "set_primary_delivery_address",
+            mode: "set_primary",
+            sheetName: "Delivery Address",
+            email: user.email,
+            name: user.name || "",
+            sheetRow: targetItem.sheetRow || 0,
+            sheetCol: targetItem.sheetCol || 0,
+            addressSlot: targetItem.slotIndex || (idx + 1)
+          })
+        }).then(() => {
+          pendingSheetWriteUntil = 0;
+          cachedSheetAddressState = null;
+          if (tabNavAddresses && tabNavAddresses.classList.contains('active')) {
+            setTimeout(() => loadAndRenderAddresses({ forceRefresh: true, silent: true }), 450);
+          }
+        }).catch(() => {
+          pendingSheetWriteUntil = 0;
+          cachedSheetAddressState = null;
+        });
+      };
+
+      const handleDeleteAddress = (idx) => {
+        const user = getActiveVIPUser();
+        const currentList = (cachedSheetAddressState &&
+          cachedSheetAddressState.result &&
+          Array.isArray(cachedSheetAddressState.result.populatedAddresses))
+          ? [...cachedSheetAddressState.result.populatedAddresses]
+          : [];
+        if (!user || !user.email || idx < 0 || idx >= currentList.length) return;
+
+        const targetItem = currentList[idx];
+        const remainingList = currentList
+          .filter((_, i) => i !== idx)
+          .map((item, newIdx) => ({
+            ...item,
+            sheetCol: 3 + newIdx,
+            slotIndex: newIdx + 1
+          }));
+
+        const nextResult = {
+          matchedRows: remainingList,
+          populatedAddresses: remainingList
+        };
+        cachedSheetAddressState = {
+          email: user.email.toLowerCase(),
+          result: nextResult
+        };
+        lastAddressFingerprint = JSON.stringify(remainingList);
+        pendingSheetWriteUntil = Date.now() + 6500;
+        renderAddressesResult(nextResult, user);
+
+        fetch(ADDRESS_APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "delete_delivery_address",
+            mode: "delete",
+            sheetName: "Delivery Address",
+            email: user.email,
+            name: user.name || "",
+            sheetRow: targetItem.sheetRow || 0,
+            sheetCol: targetItem.sheetCol || 0,
+            addressSlot: targetItem.slotIndex || (idx + 1)
+          })
+        }).then(() => {
+          pendingSheetWriteUntil = 0;
+          cachedSheetAddressState = null;
+          if (tabNavAddresses && tabNavAddresses.classList.contains('active')) {
+            setTimeout(() => loadAndRenderAddresses({ forceRefresh: true, silent: true }), 450);
+          }
+        }).catch(() => {
+          pendingSheetWriteUntil = 0;
+          cachedSheetAddressState = null;
+        });
+      };
+
+      const bindAddressCardActions = () => {
+        if (!addressesContentContainer) return;
+
+        addressesContentContainer.querySelectorAll('[data-primary-index]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-primary-index') || '0', 10) || 0;
+            handleSetPrimaryAddress(idx);
+          });
+        });
+
+        addressesContentContainer.querySelectorAll('[data-delete-index]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-delete-index') || '0', 10) || 0;
+            handleDeleteAddress(idx);
+          });
+        });
+
+        addressesContentContainer.querySelectorAll('[data-copy-address]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const addrVal = btn.getAttribute('data-copy-address') || '';
+            if (!addrVal) return;
+            const span = btn.querySelector('span');
+            const orig = span ? span.textContent : 'Copy';
+            const done = () => {
+              if (span) span.textContent = 'Copied!';
+              setTimeout(() => { if (span) span.textContent = orig; }, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(addrVal).then(done).catch(done);
+            } else {
+              done();
+            }
+          });
+        });
+
+        addressesContentContainer.querySelectorAll('[data-edit-index]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-edit-index') || '0', 10) || 0;
+            openDetailsModal({ mode: 'edit', targetIndex: idx, focusAddress: true });
+          });
+        });
+
+        const retryBtn = addressesContentContainer.querySelector('#retryAddrFetchBtn');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => loadAndRenderAddresses({ forceRefresh: true, silent: false }));
+        }
+
+        const emptyAddBtn = addressesContentContainer.querySelector('#emptyAddAddressBtn');
+        if (emptyAddBtn) {
+          emptyAddBtn.addEventListener('click', () => openDetailsModal({ mode: 'add', focusAddress: true }));
+        }
+      };
+
+      const renderAddressesResult = (result, user) => {
+        if (!addressesContentContainer) return;
+        const prevScrollTop = addressesContentContainer.scrollTop || 0;
+
+        const populatedAddresses = (result && result.populatedAddresses) ? result.populatedAddresses : [];
+        if (addNewAddressBtn) {
+          addNewAddressBtn.style.display = populatedAddresses.length > 0 ? 'inline-flex' : 'none';
+        }
+        if (populatedAddresses.length > 0) {
+          addressesContentContainer.innerHTML = populatedAddresses.map((item, idx) => {
+            const badgeTitle = item.label
+              ? item.label
+              : (idx === 0 ? 'Primary Delivery Address' : `Delivery Address #${idx + 1}`);
+
+            return renderAddressCardHtml({
+              ...item,
+              name: item.name || (user && user.name) || 'Patron',
+              email: item.email || (user && user.email) || ''
+            }, badgeTitle, 'Verified', idx);
+          }).join('');
+        } else {
+          const emailDisplay = escapeHtml((user && user.email) || '');
+          const emptyMsg = `No delivery address has been saved for <strong>${emailDisplay}</strong> yet. Add your address for seamless delivery.`;
+
+          addressesContentContainer.innerHTML = `
+            <div class="address-empty-state">
+              <div class="address-empty-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <h3 class="address-empty-title">No Delivery Address Saved</h3>
+              <p class="address-empty-desc">${emptyMsg}</p>
+              <div class="address-empty-actions">
+                <button type="button" class="btn-addr-primary" id="emptyAddAddressBtn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                  <span>Add Delivery Address</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        bindAddressCardActions();
+        addressesContentContainer.scrollTop = prevScrollTop;
+      };
+
+      const loadAndRenderAddresses = async ({ forceRefresh = false, silent = false } = {}) => {
+        const user = getActiveVIPUser();
+        const userEmail = (user && user.email ? user.email : '').trim();
+
+        if (addrQueryEmail) {
+          addrQueryEmail.textContent = userEmail || 'your email';
+        }
+
+        if (!userEmail || !addressesContentContainer) return;
+        if (isAddressFetching) return;
+        if (silent && Date.now() < pendingSheetWriteUntil) return;
+
+        if (!forceRefresh && cachedSheetAddressState && cachedSheetAddressState.email === userEmail.toLowerCase()) {
+          const fp = JSON.stringify(cachedSheetAddressState.result.populatedAddresses || []);
+          if (fp !== lastAddressFingerprint || !addressesContentContainer.innerHTML.trim()) {
+            lastAddressFingerprint = fp;
+            renderAddressesResult(cachedSheetAddressState.result, user);
+          }
+          return;
+        }
+
+        isAddressFetching = true;
+
+        if (!silent && !lastAddressFingerprint) {
+          addressesContentContainer.innerHTML = `
+            <div class="address-loading-state">
+              <div class="address-spinner"></div>
+              <div class="address-loading-text">Loading Saved Address...</div>
+              <div class="address-loading-sub">Fetching delivery details for ${escapeHtml(userEmail)}</div>
+            </div>
+          `;
+        }
+
+        try {
+          const result = await fetchDeliveryAddressesByEmail(userEmail);
+          cachedSheetAddressState = {
+            email: userEmail.toLowerCase(),
+            result
+          };
+          const fp = JSON.stringify(result.populatedAddresses || []);
+
+          if (!silent || fp !== lastAddressFingerprint) {
+            lastAddressFingerprint = fp;
+            renderAddressesResult(result, user);
+          }
+        } catch (err) {
+          if (!silent && !lastAddressFingerprint) {
+            addressesContentContainer.innerHTML = `
+              <div class="address-empty-state">
+                <div class="address-empty-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+                <h3 class="address-empty-title">Unable to Load Delivery Address</h3>
+                <p class="address-empty-desc">We couldn't load your saved delivery address right now. Please try again in a moment.</p>
+                <div class="address-empty-actions">
+                  <button type="button" class="btn-addr-primary" id="retryAddrFetchBtn">Try Again</button>
+                  <button type="button" class="btn-addr-sync" id="emptyAddAddressBtn">Edit Manually</button>
+                </div>
+              </div>
+            `;
+            bindAddressCardActions();
+          }
+        } finally {
+          isAddressFetching = false;
+        }
+      };
+
+      const stopAddressAutoRefresh = () => {
+        if (addressPollTimer) {
+          clearInterval(addressPollTimer);
+          addressPollTimer = null;
+        }
+      };
+
+      const startAddressAutoRefresh = () => {
+        stopAddressAutoRefresh();
+        addressPollTimer = setInterval(() => {
+          if (!document.hidden && tabNavAddresses && tabNavAddresses.classList.contains('active')) {
+            loadAndRenderAddresses({ forceRefresh: true, silent: true });
+          }
+        }, ADDRESS_POLL_INTERVAL_MS);
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && tabNavAddresses && tabNavAddresses.classList.contains('active')) {
+          loadAndRenderAddresses({ forceRefresh: true, silent: true });
+        }
+      });
+
+      const setActiveSidebarTab = (activeLi) => {
+        [tabNavProfile, tabNavAddresses, tabNavOrders, tabNavSaved].forEach(li => {
+          if (li) li.classList.toggle('active', li === activeLi);
+        });
+      };
+
+      const showProfileTab = () => {
+        stopAddressAutoRefresh();
+        if (mainSectionHeading) mainSectionHeading.textContent = 'My Profile';
+        if (profileStatsGrid) profileStatsGrid.style.display = 'grid';
+        if (viewSubcardAccount) viewSubcardAccount.style.display = 'flex';
+        if (viewSubcardSaved) viewSubcardSaved.style.display = 'none';
+        if (viewSubcardAddresses) viewSubcardAddresses.style.display = 'none';
+        setActiveSidebarTab(tabNavProfile);
+      };
+
+      const showSavedTab = () => {
+        stopAddressAutoRefresh();
+        if (mainSectionHeading) mainSectionHeading.textContent = 'My Profile';
+        if (profileStatsGrid) profileStatsGrid.style.display = 'grid';
+        if (viewSubcardAccount) viewSubcardAccount.style.display = 'none';
+        if (viewSubcardAddresses) viewSubcardAddresses.style.display = 'none';
+        if (viewSubcardSaved) viewSubcardSaved.style.display = 'block';
+        setActiveSidebarTab(tabNavSaved);
+      };
+
+      const showAddressesTab = (forceRefresh = true) => {
+        if (mainSectionHeading) mainSectionHeading.textContent = 'Delivery Addresses';
+        if (profileStatsGrid) profileStatsGrid.style.display = 'none';
+        if (viewSubcardAccount) viewSubcardAccount.style.display = 'none';
+        if (viewSubcardSaved) viewSubcardSaved.style.display = 'none';
+        if (viewSubcardAddresses) viewSubcardAddresses.style.display = 'flex';
+        setActiveSidebarTab(tabNavAddresses);
+        loadAndRenderAddresses({ forceRefresh, silent: false });
+        startAddressAutoRefresh();
+      };
+
+      if (navLinkProfile) navLinkProfile.addEventListener('click', showProfileTab);
+      if (navLinkSaved) navLinkSaved.addEventListener('click', showSavedTab);
+      if (statSavedBtn) statSavedBtn.addEventListener('click', showSavedTab);
+      if (backToProfileBtn) backToProfileBtn.addEventListener('click', showProfileTab);
+
+      if (statWishlistBtn) {
+        statWishlistBtn.addEventListener('click', () => {
+          const wishBtn = document.getElementById('wishlistTriggerBtn');
+          if (wishBtn) wishBtn.click();
+        });
+      }
+
+      // Personal Details / Delivery Address Modal Logic
+      const detailsOverlay = document.getElementById('personalDetailsOverlay');
+      const closeDetailsBtn = document.getElementById('closeDetailsModalBtn');
+      const detailsHeadingEl = document.getElementById('detailsHeading');
+      const detailsSubtitleEl = detailsOverlay ? detailsOverlay.querySelector('.details-subtitle') : null;
+      const detailsForm = document.getElementById('personalDetailsForm');
+      const detFullName = document.getElementById('detFullName');
+      const detEmail = document.getElementById('detEmail');
+      const detPhone = document.getElementById('detPhone');
+      const detAltPhone = document.getElementById('detAltPhone');
+      const detAddress = document.getElementById('detAddress');
+      const detFullAddress = document.getElementById('detFullAddress');
+      const detCity = document.getElementById('detCity');
+      const detPincode = document.getElementById('detPincode');
+      const saveDetailsBtn = document.getElementById('saveDetailsSubmitBtn');
+      const detailsStatus = document.getElementById('detailsSaveStatus');
+
+      let activeAddressModalState = {
+        mode: 'edit',
+        targetIndex: 0,
+        targetItem: null
+      };
+
+      const openDetailsModal = (options = false) => {
+        const opts = (typeof options === 'boolean')
+          ? { mode: 'edit', targetIndex: 0, focusAddress: options }
+          : (options || {});
+        const mode = opts.mode === 'add' ? 'add' : 'edit';
+        const targetIndex = Number.isInteger(opts.targetIndex) ? opts.targetIndex : 0;
+        const focusAddress = Boolean(opts.focusAddress);
+
+        const existingList = (cachedSheetAddressState &&
+          cachedSheetAddressState.result &&
+          Array.isArray(cachedSheetAddressState.result.populatedAddresses))
+          ? cachedSheetAddressState.result.populatedAddresses
+          : [];
+        const targetItem = (mode === 'edit') ? (existingList[targetIndex] || null) : null;
+
+        activeAddressModalState = { mode, targetIndex, targetItem };
+
+        if (detailsHeadingEl) {
+          detailsHeadingEl.textContent = mode === 'add' ? 'Add New Delivery Address' : 'Delivery Address';
+        }
+        if (detailsSubtitleEl) {
+          detailsSubtitleEl.textContent = mode === 'add'
+            ? 'Enter your new delivery contact & shipping address.'
+            : 'Update your delivery contact & shipping address.';
+        }
+        if (saveDetailsBtn) {
+          saveDetailsBtn.textContent = mode === 'add' ? 'Save New Delivery Address' : 'Save Delivery Address';
+        }
+
+        const applyFieldsFromSheet = (sheetItem, userObj) => {
+          if (detFullName) detFullName.value = (sheetItem && sheetItem.name) || (userObj && userObj.name) || '';
+          if (detEmail) detEmail.value = (userObj && userObj.email) || (sheetItem && sheetItem.email) || '';
+          if (mode === 'add') {
+            if (detPhone) detPhone.value = '';
+            if (detAltPhone) detAltPhone.value = '';
+            if (detAddress) detAddress.value = '';
+            if (detFullAddress) detFullAddress.value = '';
+            if (detCity) detCity.value = '';
+            if (detPincode) detPincode.value = '';
+          } else {
+            if (detPhone) detPhone.value = (sheetItem && sheetItem.phone) || '';
+            if (detAltPhone) detAltPhone.value = (sheetItem && sheetItem.altPhone) || '';
+            if (detAddress) detAddress.value = (sheetItem && sheetItem.address) || '';
+            if (detFullAddress) detFullAddress.value = (sheetItem && sheetItem.fullAddress) || '';
+            if (detCity) detCity.value = (sheetItem && sheetItem.city) || '';
+            if (detPincode) detPincode.value = (sheetItem && sheetItem.pincode) || '';
+          }
+        };
+
+        try {
+          const savedVIP = localStorage.getItem('degree_vip_user');
+          const u = savedVIP ? JSON.parse(savedVIP) : null;
+
+          if (u) {
+            applyFieldsFromSheet(targetItem, u);
+            if (mode === 'edit' && !cachedSheetAddressState && u.email) {
+              fetchDeliveryAddressesByEmail(u.email).then((result) => {
+                cachedSheetAddressState = { email: u.email.toLowerCase(), result };
+                const liveItem = result.populatedAddresses && result.populatedAddresses[targetIndex];
+                if (liveItem && detailsOverlay && detailsOverlay.classList.contains('active') && activeAddressModalState.mode === 'edit') {
+                  activeAddressModalState.targetItem = liveItem;
+                  applyFieldsFromSheet(liveItem, u);
+                }
+              }).catch(() => {});
+            }
+          } else {
+            if (detFullName) detFullName.value = 'Arpan Nazir';
+            if (detEmail) detEmail.value = 'arpannazir694@gmail.com';
+          }
+        } catch(e) {}
+        if (detailsStatus) detailsStatus.textContent = '';
+        if (detailsOverlay) {
+          detailsOverlay.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+        if (focusAddress && detAddress) {
+          setTimeout(() => detAddress.focus(), 200);
+        }
+      };
+
+      const closeDetailsModal = () => {
+        if (detailsOverlay) {
+          detailsOverlay.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      };
+
+      if (editProfileBtn) editProfileBtn.addEventListener('click', () => openDetailsModal({ mode: 'edit', targetIndex: 0, focusAddress: false }));
+      if (personalDetailsBtn) personalDetailsBtn.addEventListener('click', () => openDetailsModal({ mode: 'edit', targetIndex: 0, focusAddress: false }));
+      if (addNewAddressBtn) addNewAddressBtn.addEventListener('click', () => openDetailsModal({ mode: 'add', focusAddress: true }));
+      if (navLinkAddresses) {
+        navLinkAddresses.addEventListener('click', () => {
+          showAddressesTab(true);
+        });
+      }
+
+      // Support direct deep-link ?tab=addresses or #addresses
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'addresses' || window.location.hash === '#addresses') {
+          showAddressesTab(true);
+        } else if (urlParams.get('tab') === 'saved' || window.location.hash === '#saved') {
+          showSavedTab();
+        }
+      } catch(e) {}
+
+      if (closeDetailsBtn) closeDetailsBtn.addEventListener('click', closeDetailsModal);
+      if (detailsOverlay) {
+        detailsOverlay.addEventListener('click', (e) => {
+          if (e.target === detailsOverlay) closeDetailsModal();
+        });
+      }
+
+      if (detailsForm) {
+        detailsForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const newName = detFullName ? detFullName.value.trim() : '';
+          const newEmail = detEmail ? detEmail.value.trim() : '';
+          const newPhone = detPhone ? detPhone.value.trim() : '';
+          const newAltPhone = detAltPhone ? detAltPhone.value.trim() : '';
+          const newAddress = detAddress ? detAddress.value.trim() : '';
+          const newFullAddress = detFullAddress ? detFullAddress.value.trim() : '';
+          const newCity = detCity ? detCity.value.trim() : '';
+          const newPincode = detPincode ? detPincode.value.trim() : '';
+
+          if (!newName) {
+            if (detailsStatus) {
+              detailsStatus.textContent = 'Please enter your name.';
+              detailsStatus.style.color = '#c94a29';
+            }
+            return;
+          }
+
+          let existing = {};
+          try {
+            existing = JSON.parse(localStorage.getItem('degree_vip_user') || '{}');
+          } catch(e) {}
+
+          const updatedUserSession = {
+            name: newName,
+            email: newEmail || existing.email || 'arpannazir694@gmail.com',
+            photo: existing.photo || '',
+            memberSince: existing.memberSince || '17 Nov 2026',
+            provider: existing.provider || 'Google'
+          };
+
+          const packedAddress = buildPackedDeliveryAddress({
+            name: newName,
+            phone: newPhone,
+            altPhone: newAltPhone,
+            address: newAddress,
+            fullAddress: newFullAddress,
+            city: newCity,
+            pincode: newPincode
+          });
+
+          localStorage.setItem('degree_vip_user', JSON.stringify(updatedUserSession));
+          updateUI();
+
+          const isAddMode = activeAddressModalState.mode === 'add';
+          const editTargetIdx = activeAddressModalState.targetIndex || 0;
+          const editTargetItem = activeAddressModalState.targetItem;
+
+          const existingPopulated = (cachedSheetAddressState &&
+            cachedSheetAddressState.result &&
+            Array.isArray(cachedSheetAddressState.result.populatedAddresses))
+            ? [...cachedSheetAddressState.result.populatedAddresses]
+            : [];
+
+          // Instant optimistic in-memory UI update (no localStorage address persistence)
+          const optimisticItem = {
+            name: newName,
+            email: updatedUserSession.email,
+            address: newAddress,
+            fullAddress: newFullAddress,
+            phone: newPhone,
+            altPhone: newAltPhone,
+            city: newCity,
+            pincode: newPincode,
+            state: (editTargetItem && editTargetItem.state) || '',
+            landmark: (editTargetItem && editTargetItem.landmark) || '',
+            label: (editTargetItem && editTargetItem.label) || '',
+            rawCell: packedAddress,
+            sheetRow: (editTargetItem && editTargetItem.sheetRow) || 0,
+            sheetCol: isAddMode ? 0 : ((editTargetItem && editTargetItem.sheetCol) || 3),
+            slotIndex: isAddMode ? (existingPopulated.length + 1) : ((editTargetItem && editTargetItem.slotIndex) || (editTargetIdx + 1))
+          };
+
+          let nextPopulatedList;
+          if (isAddMode) {
+            nextPopulatedList = [...existingPopulated, optimisticItem];
+          } else if (existingPopulated.length > 0 && editTargetIdx < existingPopulated.length) {
+            nextPopulatedList = existingPopulated.map((it, i) => (i === editTargetIdx ? optimisticItem : it));
+          } else {
+            nextPopulatedList = [optimisticItem];
+          }
+
+          const optimisticResult = {
+            matchedRows: nextPopulatedList,
+            populatedAddresses: nextPopulatedList
+          };
+          cachedSheetAddressState = {
+            email: updatedUserSession.email.toLowerCase(),
+            result: optimisticResult
+          };
+          lastAddressFingerprint = JSON.stringify(optimisticResult.populatedAddresses);
+          pendingSheetWriteUntil = Date.now() + 6500;
+
+          if (tabNavAddresses && tabNavAddresses.classList.contains('active')) {
+            renderAddressesResult(optimisticResult, updatedUserSession);
+          }
+
+          if (detailsStatus) {
+            detailsStatus.textContent = 'Saved successfully!';
+            detailsStatus.style.color = '#2e7d32';
+          }
+          if (saveDetailsBtn) {
+            saveDetailsBtn.disabled = false;
+            saveDetailsBtn.textContent = isAddMode ? 'Save New Delivery Address' : 'Save Delivery Address';
+          }
+          setTimeout(closeDetailsModal, 280);
+
+          // Fast background Google Sheet Sync (keepalive ensures completion even on navigation)
+          fetch("https://script.google.com/macros/s/AKfycbwrpMhcWv3KkMgrF1bWz0WwfzkMcLzjZJ9MqJM4xXami27RHm8eNM2ehNbihlrckfN9fg/exec", {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: isAddMode ? "add_delivery_address" : "save_delivery_address",
+              mode: isAddMode ? "add" : "edit",
+              sheetName: "Delivery Address",
+              sheetRow: isAddMode ? 0 : ((editTargetItem && editTargetItem.sheetRow) || 0),
+              sheetCol: isAddMode ? 0 : ((editTargetItem && editTargetItem.sheetCol) || 0),
+              addressSlot: optimisticItem.slotIndex,
+              name: newName,
+              email: updatedUserSession.email,
+              phone: newPhone,
+              altPhone: newAltPhone,
+              alternativePhone: newAltPhone,
+              address: packedAddress,
+              formattedAddress: packedAddress,
+              streetAddress: newAddress,
+              fullAddress: newFullAddress,
+              city: newCity,
+              pincode: newPincode,
+              photo: updatedUserSession.photo || "",
+              provider: updatedUserSession.provider || "Google",
+              loginMethod: updatedUserSession.provider || "Google"
+            })
+          }).then(() => {
+            pendingSheetWriteUntil = 0;
+            cachedSheetAddressState = null;
+            if (tabNavAddresses && tabNavAddresses.classList.contains('active')) {
+              setTimeout(() => loadAndRenderAddresses({ forceRefresh: true, silent: true }), 450);
+            }
+          }).catch(() => {
+            pendingSheetWriteUntil = 0;
+            cachedSheetAddressState = null;
+          });
+        });
+      }
+
+      // Logout handler -> Clears auth, replaces history entry, and redirects to Home page
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          try {
+            localStorage.removeItem('degree_vip_user');
+            sessionStorage.setItem('degree_open_login', '1');
+          } catch(e) {}
+
+          // Immediately hide dashboard and show locked gate
+          if (viewLoggedIn) viewLoggedIn.style.display = 'none';
+          if (viewLockedGate) viewLockedGate.style.display = 'flex';
+
+          // Critical: replace history so back button cannot navigate back into profile.html
+          window.location.replace('index.html?login=open');
+        });
+      }
+
+      // Interactive Leaflet Map Picker
+      const locOverlay = document.getElementById('locationPickerOverlay');
+      const openLocBtn = document.getElementById('openLocationMapBtn');
+      const inputPinBtn = document.getElementById('inputLocationPinBtn');
+      const closeLocBtn = document.getElementById('closeLocMapBtn');
+      const cancelLocBtn = document.getElementById('cancelLocMapBtn');
+      const confirmLocBtn = document.getElementById('confirmLocMapBtn');
+      const gpsBtn = document.getElementById('locGpsBtn');
+      const locSearchInput = document.getElementById('locSearchInput');
+      const locSearchBtn = document.getElementById('locSearchBtn');
+      const selectedAddrText = document.getElementById('locSelectedAddressText');
+      const chipCity = document.getElementById('locChipCity');
+      const chipPincode = document.getElementById('locChipPincode');
+      const chipState = document.getElementById('locChipState');
+
+      let mapInstance = null;
+      let markerInstance = null;
+      let pickedData = {
+        road: '',
+        city: '',
+        pincode: '',
+        state: '',
+        fullAddress: ''
+      };
+
+      const pinSvgMarkup = `<svg width="34" height="42" viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17 1.5C9.268 1.5 3 7.768 3 15.5C3 25.625 14.95 37.9 16.34 39.29C16.705 39.655 17.295 39.655 17.66 39.29C19.05 37.9 31 25.625 31 15.5C31 7.768 24.732 1.5 17 1.5Z" fill="#123A27" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="17" cy="15.5" r="5.5" fill="#FFFFFF"/></svg>`;
+
+      if (window.L && L.Icon && L.Icon.Default) {
+        const defaultPinDataUri = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(pinSvgMarkup)}`;
+        L.Icon.Default.imagePath = '';
+        L.Icon.Default.mergeOptions({
+          iconUrl: defaultPinDataUri,
+          iconRetinaUrl: defaultPinDataUri,
+          shadowUrl: '',
+          iconSize: [34, 42],
+          iconAnchor: [17, 41],
+          popupAnchor: [0, -36],
+          tooltipAnchor: [14, -24]
+        });
+      }
+
+      const customPinIcon = window.L
+        ? L.divIcon({
+            className: 'custom-map-pin-wrap',
+            html: `<div class="custom-map-pin" role="img" aria-label="Selected delivery location"><span class="map-pin-pulse"></span>${pinSvgMarkup}</div>`,
+            iconSize: [34, 42],
+            iconAnchor: [17, 41]
+          })
+        : null;
+
+      const initMap = (lat = 22.5726, lng = 88.3639) => {
+        if (!mapInstance) {
+          mapInstance = L.map('locInteractiveMap', { attributionControl: false }).setView([lat, lng], 13);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+          }).addTo(mapInstance);
+
+          markerInstance = L.marker([lat, lng], {
+            draggable: true,
+            ...(customPinIcon ? { icon: customPinIcon } : {})
+          }).addTo(mapInstance);
+
+          markerInstance.on('dragend', () => {
+            const pos = markerInstance.getLatLng();
+            reverseGeocode(pos.lat, pos.lng);
+          });
+
+          mapInstance.on('click', (e) => {
+            markerInstance.setLatLng(e.latlng);
+            reverseGeocode(e.latlng.lat, e.latlng.lng);
+          });
+        } else {
+          mapInstance.setView([lat, lng], 13);
+          markerInstance.setLatLng([lat, lng]);
+          setTimeout(() => mapInstance.invalidateSize(), 200);
+        }
+        reverseGeocode(lat, lng);
+      };
+
+      const reverseGeocode = (lat, lng) => {
+        if (selectedAddrText) selectedAddrText.textContent = 'Locating coordinates...';
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`)
+          .then(res => res.json())
+          .then(data => {
+            const addr = data.address || {};
+            const road = addr.road || addr.suburb || addr.neighbourhood || addr.amenity || '';
+            const city = addr.city || addr.town || addr.village || addr.county || '';
+            const pincode = addr.postcode || '';
+            const state = addr.state || '';
+            
+            pickedData = {
+              road,
+              city,
+              pincode,
+              state,
+              fullAddress: data.display_name || `${road}, ${city}`
+            };
+
+            if (selectedAddrText) selectedAddrText.textContent = pickedData.fullAddress || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+            if (chipCity) chipCity.textContent = city ? `City: ${city}` : 'City: —';
+            if (chipPincode) chipPincode.textContent = pincode ? `PIN: ${pincode}` : 'PIN: —';
+            if (chipState) chipState.textContent = state ? `State: ${state}` : 'State: —';
+          })
+          .catch(() => {
+            if (selectedAddrText) selectedAddrText.textContent = `Coordinates: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+          });
+      };
+
+      const openLocationPicker = () => {
+        if (locOverlay) {
+          locOverlay.classList.add('active');
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => {
+            initMap(22.5726, 88.3639);
+          }, 250);
+        }
+      };
+
+      const closeLocationPicker = () => {
+        if (locOverlay) {
+          locOverlay.classList.remove('active');
+          if (!detailsOverlay || !detailsOverlay.classList.contains('active')) {
+            document.body.style.overflow = '';
+          }
+        }
+      };
+
+      if (openLocBtn) openLocBtn.addEventListener('click', openLocationPicker);
+      if (inputPinBtn) inputPinBtn.addEventListener('click', openLocationPicker);
+      if (closeLocBtn) closeLocBtn.addEventListener('click', closeLocationPicker);
+      if (cancelLocBtn) cancelLocBtn.addEventListener('click', closeLocationPicker);
+
+      if (confirmLocBtn) {
+        confirmLocBtn.addEventListener('click', () => {
+          const resolvedFullAddr = (pickedData.fullAddress || (selectedAddrText ? selectedAddrText.textContent : '') || '').trim();
+          if (detAddress && pickedData.road) detAddress.value = pickedData.road;
+          if (detFullAddress && resolvedFullAddr && !resolvedFullAddr.startsWith('Click on map')) {
+            detFullAddress.value = resolvedFullAddr;
+          }
+          if (detCity && pickedData.city) detCity.value = pickedData.city;
+          if (detPincode && pickedData.pincode) detPincode.value = pickedData.pincode;
+          closeLocationPicker();
+        });
+      }
+
+      if (gpsBtn) {
+        const setGpsBtnLabel = (label) => {
+          const span = gpsBtn.querySelector('span');
+          if (span) {
+            span.textContent = label;
+          } else {
+            gpsBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg><span>${label}</span>`;
+          }
+        };
+
+        gpsBtn.addEventListener('click', () => {
+          if (!navigator.geolocation) {
+            setGpsBtnLabel('GPS Unavailable');
+            setTimeout(() => { setGpsBtnLabel('Use GPS'); }, 2000);
+            return;
+          }
+          gpsBtn.disabled = true;
+          setGpsBtnLabel('Locating...');
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              gpsBtn.disabled = false;
+              setGpsBtnLabel('Use GPS');
+              initMap(pos.coords.latitude, pos.coords.longitude);
+            },
+            () => {
+              gpsBtn.disabled = false;
+              setGpsBtnLabel('GPS Unavailable');
+              setTimeout(() => { setGpsBtnLabel('Use GPS'); }, 2000);
+            },
+            { enableHighAccuracy: true, timeout: 10000 }
+          );
+        });
+      }
+
+      if (locSearchBtn && locSearchInput) {
+        const handleSearch = () => {
+          const q = locSearchInput.value.trim();
+          if (!q) return;
+          locSearchBtn.textContent = '...';
+          fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}`)
+            .then(res => res.json())
+            .then(data => {
+              if (data && data.length > 0) {
+                const item = data[0];
+                initMap(parseFloat(item.lat), parseFloat(item.lon));
+              }
+            })
+            .finally(() => {
+              locSearchBtn.textContent = 'Search';
+            });
+        };
+        locSearchBtn.addEventListener('click', handleSearch);
+        locSearchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSearch();
+          }
+        });
+      }
+
+      // Re-verify session whenever page becomes visible (including bfcache back button navigation)
+      window.addEventListener('pageshow', () => {
+        updateUI();
+      });
+    });
+  </script>
+</body>
+</html>
