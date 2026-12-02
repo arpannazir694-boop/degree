@@ -40,14 +40,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '17% OFF • Bestseller',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Saddle", "hex": "#8c5332"}, {"name": "Noir Black", "hex": "#1a1a1a"}, {"name": "Olive Hunter", "hex": "#2f3e2e"}],
+      colors: [{ "name": "Cognac Saddle", "hex": "#8c5332" }, { "name": "Noir Black", "hex": "#1a1a1a" }, { "name": "Olive Hunter", "hex": "#2f3e2e" }],
       description: 'Sculpted architectural leather handbag featuring custom hand-burnished edges, solid brass hardware, and dual microfiber compartments.',
       specs: [
         "Full-grain Italian calfskin with gold-tone lock",
         "Detachable 52cm shoulder strap",
         "Lined in scratch-resistant alcantara",
         "Dimensions: 27cm x 21cm x 11cm"
-]
+      ]
     },
     {
       id: 'lh-02',
@@ -65,14 +65,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Handcrafted',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#a76c3f"}, {"name": "Midnight Ink", "hex": "#1b222c"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#a76c3f" }, { "name": "Midnight Ink", "hex": "#1b222c" }],
       description: 'A refined daytime luxury silhouette accented with braided grab handle, secure zip ceiling, and antiqued brass studs.',
       specs: [
         "Vachetta vegetable tanned drum-dyed leather",
         "Braided top grab handle plus crossbody sling",
         "Internal zipped pocket & key leash",
         "Dimensions: 29cm x 23cm x 12cm"
-]
+      ]
     },
     {
       id: 'lh-03',
@@ -90,14 +90,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF • Limited',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Dark Chocolate", "hex": "#3d2817"}, {"name": "Burgundy Wine", "hex": "#4a121a"}],
+      colors: [{ "name": "Dark Chocolate", "hex": "#3d2817" }, { "name": "Burgundy Wine", "hex": "#4a121a" }],
       description: 'Rigid structured box bag with polished corners and signature twist turnlock, paying homage to vintage luggage craft.',
       specs: [
         "Ultra-smooth box-calf finish",
         "Protective metal feet base",
         "Double accordion interior compartments",
         "Dimensions: 26cm x 19cm x 10cm"
-]
+      ]
     },
     {
       id: 'lh-04',
@@ -115,14 +115,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Signature Pick',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Oatmeal Beige", "hex": "#cfbeaa"}, {"name": "Onyx Black", "hex": "#161616"}],
+      colors: [{ "name": "Oatmeal Beige", "hex": "#cfbeaa" }, { "name": "Onyx Black", "hex": "#161616" }],
       description: 'Trapeze wings silhouette allowing expandable capacity, crafted in soft pebbled leather with effortless magnetic latching.',
       specs: [
         "Soft pebbled French calf hide",
         "Expandable side gussets with snap buttons",
         "Drop length: 12cm handle, 50cm strap",
         "Dimensions: 31cm x 22cm x 13cm"
-]
+      ]
     },
     // --- Category: Clutch (4 items) ---
     {
@@ -141,14 +141,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Evening',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Champagne Gold", "hex": "#c4a36b"}, {"name": "Velvet Black", "hex": "#1a1a1a"}],
+      colors: [{ "name": "Champagne Gold", "hex": "#c4a36b" }, { "name": "Velvet Black", "hex": "#1a1a1a" }],
       description: 'Sleek fold-over envelope profile designed for galas and cocktail evenings, lined in lush raw suede.',
       specs: [
         "Magnetic snap clasp envelope closure",
         "Interior 6 card slots and lip gloss slip",
         "Optional concealed chain strap in aged gold",
         "Dimensions: 24cm x 14cm x 3.5cm"
-]
+      ]
     },
     {
       id: 'lc-02',
@@ -166,14 +166,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Everyday Elegance',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1563903530908-afdd155d057a?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Bordeaux Wine", "hex": "#581825"}, {"name": "Caramel Tan", "hex": "#9c603b"}],
+      colors: [{ "name": "Bordeaux Wine", "hex": "#581825" }, { "name": "Caramel Tan", "hex": "#9c603b" }],
       description: 'Versatile wristlet pouch with hand-stitched wrist strap and heavy-gauge Japanese YKK brass teeth.',
       specs: [
         "Buttery-soft full-grain nappa",
         "Solid brass wrist lanyard clip",
         "Dedicated passport & phone slip pocket",
         "Dimensions: 22cm x 13cm x 2cm"
-]
+      ]
     },
     {
       id: 'lc-03',
@@ -191,14 +191,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Emerald Green", "hex": "#1b4d3e"}, {"name": "Ebony Noir", "hex": "#121212"}],
+      colors: [{ "name": "Emerald Green", "hex": "#1b4d3e" }, { "name": "Ebony Noir", "hex": "#121212" }],
       description: 'Distinctive croc texture stamped on vegetable tanned leather with an accordion tripartite interior.',
       specs: [
         "Triple accordion chamber layout",
         "Hand-painted edge finishing",
         "Accommodates all modern large smartphones",
         "Dimensions: 23cm x 15cm x 4.5cm"
-]
+      ]
     },
     {
       id: 'lc-04',
@@ -216,14 +216,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Artisan Masterpiece',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Saddle Tan", "hex": "#8c5332"}, {"name": "Ivory Bone", "hex": "#ded6c7"}],
+      colors: [{ "name": "Saddle Tan", "hex": "#8c5332" }, { "name": "Ivory Bone", "hex": "#ded6c7" }],
       description: 'Rigid metal frame wrapped in vegetable-dyed harness leather with a jewel-like solid brass clasp ball.',
       specs: [
         "Metal hinge clutch with leather exterior",
         "Lined in cream moire faille",
         "Compact luxury for celebratory occasions",
         "Dimensions: 20cm x 12cm x 5cm"
-]
+      ]
     },
     // --- Category: Tote (4 items) ---
     {
@@ -242,14 +242,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '18% OFF • Work Essential',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Espresso Brown", "hex": "#362217"}, {"name": "Honey Saddle", "hex": "#a3663a"}],
+      colors: [{ "name": "Espresso Brown", "hex": "#362217" }, { "name": "Honey Saddle", "hex": "#a3663a" }],
       description: 'A spacious, unlined raw-edge tote designed to carry 15-inch laptops, documents, and daily life effortlessly.',
       specs: [
         "Accommodates 15.6-inch laptop",
         "Dual reinforced shoulder straps (26cm drop)",
         "Removable hanging leather zip organizer",
         "Dimensions: 40cm x 32cm x 14cm"
-]
+      ]
     },
     {
       id: 'lt-02',
@@ -267,14 +267,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Signature Line',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Oxford Navy", "hex": "#1d293d"}, {"name": "Jet Noir", "hex": "#111111"}],
+      colors: [{ "name": "Oxford Navy", "hex": "#1d293d" }, { "name": "Jet Noir", "hex": "#111111" }],
       description: 'Structured business tote with top zippered security and water-resistant crosshatch Saffiano surface.',
       specs: [
         "Scratch & splash-resistant Saffiano finish",
         "Padded center tech partition",
         "Reinforced protective base metal studs",
         "Dimensions: 38cm x 30cm x 13cm"
-]
+      ]
     },
     {
       id: 'lt-03',
@@ -292,14 +292,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '17% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rust Tan", "hex": "#9e532b"}, {"name": "Olive Moss", "hex": "#3d4b3c"}],
+      colors: [{ "name": "Rust Tan", "hex": "#9e532b" }, { "name": "Olive Moss", "hex": "#3d4b3c" }],
       description: 'Organic relaxed drape that patinas with every adventure. Soft, durable and generous in capacity.',
       specs: [
         "Pull-up leather with rich marble effect",
         "Magnetic collar closure",
         "Deep double interior phone pockets",
         "Dimensions: 42cm x 34cm x 15cm"
-]
+      ]
     },
     {
       id: 'lt-04',
@@ -317,14 +317,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Summer Luxury',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Ecru & Tan", "hex": "#cbbca3"}, {"name": "Black & Sand", "hex": "#2a2825"}],
+      colors: [{ "name": "Ecru & Tan", "hex": "#cbbca3" }, { "name": "Black & Sand", "hex": "#2a2825" }],
       description: 'Architectural contrast tote pairing 24oz heavy organic cotton canvas with bridle leather handles and bottom.',
       specs: [
         "24oz dense waterproof canvas base",
         "English bridle leather trims and handles",
         "Brass key ring and phone organizer",
         "Dimensions: 39cm x 31cm x 14cm"
-]
+      ]
     },
     // --- Category: Duffle (4 items) ---
     {
@@ -343,14 +343,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '20% OFF • Travel',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Saddle", "hex": "#8c5332"}, {"name": "Tuscan Walnut", "hex": "#4a3221"}],
+      colors: [{ "name": "Cognac Saddle", "hex": "#8c5332" }, { "name": "Tuscan Walnut", "hex": "#4a3221" }],
       description: 'An elegant women\'s 36-hour weekend duffle bag with doctor\'s bag wide hinge opening and cushioned shoulder pad.',
       specs: [
         "35L travel capacity, airline cabin approved",
         "Wide framed zipper opening for clear overview",
         "Luggage trolley sleeve on reverse",
         "Dimensions: 46cm x 26cm x 22cm"
-]
+      ]
     },
     {
       id: 'ld-02',
@@ -368,14 +368,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Athleisure Luxury',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rosewood Clay", "hex": "#885149"}, {"name": "Raven Black", "hex": "#181818"}],
+      colors: [{ "name": "Rosewood Clay", "hex": "#885149" }, { "name": "Raven Black", "hex": "#181818" }],
       description: 'A cylindrical barrel profile with waterproof ventilated side compartment for footwear or garments.',
       specs: [
         "Separate ventilated shoe pocket",
         "Padded ergonomic leather shoulder strap",
         "Water-resistant nylon drill interior lining",
         "Dimensions: 44cm x 24cm x 24cm"
-]
+      ]
     },
     {
       id: 'ld-03',
@@ -393,14 +393,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Vintage Chestnut", "hex": "#6b3c22"}, {"name": "Dark Umber", "hex": "#302016"}],
+      colors: [{ "name": "Vintage Chestnut", "hex": "#6b3c22" }, { "name": "Dark Umber", "hex": "#302016" }],
       description: 'Hand-stitched heavy leather duffle with brass padlock, reinforced bottom corners, and solid rivets.',
       specs: [
         "Includes working brass mini padlock & clochette",
         "Internal dual zipper compartments",
         "Heavy-gauge reinforced leather handles",
         "Dimensions: 48cm x 28cm x 24cm"
-]
+      ]
     },
     {
       id: 'ld-04',
@@ -418,14 +418,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'First Class Pick',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Onyx Black", "hex": "#1a1a1a"}, {"name": "Warm Pecan", "hex": "#8a5738"}],
+      colors: [{ "name": "Onyx Black", "hex": "#1a1a1a" }, { "name": "Warm Pecan", "hex": "#8a5738" }],
       description: 'Feather-light yet indestructible construction designed to slide beneath airline cabin seats with style.',
       specs: [
         "TSA-compliant external quick-access pocket",
         "Ultra-smooth nylon coil zipper",
         "Detachable canvas-backed leather strap",
         "Dimensions: 45cm x 25cm x 22cm"
-]
+      ]
     },
     // --- Category: Hobo (4 items) ---
     {
@@ -444,14 +444,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF • Trending',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Oat Cream", "hex": "#dcd0c0"}, {"name": "Espresso", "hex": "#39241b"}],
+      colors: [{ "name": "Oat Cream", "hex": "#dcd0c0" }, { "name": "Espresso", "hex": "#39241b" }],
       description: 'Distinctive crescent curved moon bag that nestles smoothly under the arm with ergonomic ease.',
       specs: [
         "Flawless crescent silhouette",
         "Hidden magnetic top center clasp",
         "Interior zip pocket & slip pocket",
         "Dimensions: 34cm x 24cm x 9cm"
-]
+      ]
     },
     {
       id: 'lhb-02',
@@ -469,14 +469,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Artisanal Drape',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Camel Saddle", "hex": "#9c603b"}, {"name": "Olive Hunter", "hex": "#304033"}],
+      colors: [{ "name": "Camel Saddle", "hex": "#9c603b" }, { "name": "Olive Hunter", "hex": "#304033" }],
       description: 'Casual bohemian luxury featuring generous interior folds and a broad, weight-distributing shoulder band.',
       specs: [
         "Extra wide 5cm comfortable shoulder strap",
         "Deep cavernous single main compartment",
         "Solid antique brass O-ring hardware",
         "Dimensions: 36cm x 30cm x 12cm"
-]
+      ]
     },
     {
       id: 'lhb-03',
@@ -494,14 +494,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '18% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Dusty Taupe", "hex": "#8a7d73"}, {"name": "Noir Black", "hex": "#1a1a1a"}],
+      colors: [{ "name": "Dusty Taupe", "hex": "#8a7d73" }, { "name": "Noir Black", "hex": "#1a1a1a" }],
       description: 'Sculpted gather-top bucket hobo with leather tassel cord and versatile short and long straps.',
       specs: [
         "Smooth drawstring cinching closure",
         "Dual detachable strap options included",
         "Reinforced circular base panel",
         "Dimensions: 28cm x 27cm x 14cm"
-]
+      ]
     },
     {
       id: 'lhb-04',
@@ -519,14 +519,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Exclusive Craft',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Burgundy Plum", "hex": "#4e1b29"}, {"name": "Caramel Tan", "hex": "#9c633a"}],
+      colors: [{ "name": "Burgundy Plum", "hex": "#4e1b29" }, { "name": "Caramel Tan", "hex": "#9c633a" }],
       description: 'Hand-folded base pleats that expand gracefully when filled while maintaining refined proportions.',
       specs: [
         "Hand-pleated structure by master artisans",
         "Secure ceiling brass zipper",
         "Branded brass De Degree emblem charm",
         "Dimensions: 33cm x 26cm x 11cm"
-]
+      ]
     },
     // --- Category: Shopper (4 items) ---
     {
@@ -545,14 +545,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF • Daily Go-To',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Chestnut Saddle", "hex": "#7d4727"}, {"name": "Midnight Black", "hex": "#171717"}],
+      colors: [{ "name": "Chestnut Saddle", "hex": "#7d4727" }, { "name": "Midnight Black", "hex": "#171717" }],
       description: 'Clean-lined everyday shopper crafted with minimal hardware to highlight the grain and lightness.',
       specs: [
         "Featherlight 620g build",
         "Fits magazines, tablets, groceries, and essentials",
         "Interior tethered leather coin purse",
         "Dimensions: 37cm x 35cm x 11cm"
-]
+      ]
     },
     {
       id: 'ls-02',
@@ -570,14 +570,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Signature Edition',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Tan", "hex": "#8c5332"}, {"name": "Forest Green", "hex": "#203a27"}],
+      colors: [{ "name": "Cognac Tan", "hex": "#8c5332" }, { "name": "Forest Green", "hex": "#203a27" }],
       description: 'Wide gusseted shopper with contrasting saddle stitching along seams and dual hand handles.',
       specs: [
         "Reinforced flat base with brass rivets",
         "Solid hand-beveled bridle leather straps",
         "Generous wide gussets for extra capacity",
         "Dimensions: 38cm x 33cm x 15cm"
-]
+      ]
     },
     {
       id: 'ls-03',
@@ -595,14 +595,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Sand Dune", "hex": "#c5b59e"}, {"name": "Rich Mocha", "hex": "#432d1e"}],
+      colors: [{ "name": "Sand Dune", "hex": "#c5b59e" }, { "name": "Rich Mocha", "hex": "#432d1e" }],
       description: 'Tall, slender north-south profile crafted to fit notebooks, tablets, and wine bottles with clean poise.',
       specs: [
         "Vertical North-South profile",
         "Internal padded 13\" tablet sleeve",
         "Magnetic button collar closure",
         "Dimensions: 30cm x 38cm x 9cm"
-]
+      ]
     },
     {
       id: 'ls-04',
@@ -620,14 +620,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Luxury Signature',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Classic Noir", "hex": "#1a1a1a"}, {"name": "Vintage Bordeaux", "hex": "#501c25"}],
+      colors: [{ "name": "Classic Noir", "hex": "#1a1a1a" }, { "name": "Vintage Bordeaux", "hex": "#501c25" }],
       description: 'The quintessential executive shopper: firm panels, immaculate glass-like edge paint, and gold zipper safe.',
       specs: [
         "Ultra-clean architectural edge finishing",
         "Internal zip divider and organizer wall",
         "Protective solid brass base studs",
         "Dimensions: 36cm x 31cm x 13cm"
-]
+      ]
     },
     // --- Category: Backpack (4 items) ---
     {
@@ -646,14 +646,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF • Favorite',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9c603b"}, {"name": "Obsidian Black", "hex": "#151515"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9c603b" }, { "name": "Obsidian Black", "hex": "#151515" }],
       description: 'The petite everyday backpack that converts effortlessly into a crossbody shoulder bag with re-hookable straps.',
       specs: [
         "Convertible backpack-to-crossbody dual straps",
         "Hidden anti-theft back panel zip pocket",
         "Accommodates 11-inch iPad Pro",
         "Dimensions: 25cm x 28cm x 11cm"
-]
+      ]
     },
     {
       id: 'lb-02',
@@ -671,14 +671,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Heritage Cut',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Chestnut Saddle", "hex": "#7f4625"}, {"name": "Olive Field", "hex": "#374435"}],
+      colors: [{ "name": "Chestnut Saddle", "hex": "#7f4625" }, { "name": "Olive Field", "hex": "#374435" }],
       description: 'Traditional equestrian-inspired drawstring rucksack with a brass buckle flap and cushioned shoulder straps.',
       specs: [
         "Cinch cord opening beneath roller buckle flap",
         "Adjustable padded ergonomic leather straps",
         "Soft micro-suede full interior lining",
         "Dimensions: 29cm x 33cm x 13cm"
-]
+      ]
     },
     {
       id: 'lb-03',
@@ -696,14 +696,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '18% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Midnight Ink", "hex": "#18202c"}, {"name": "Blush Sand", "hex": "#d3b9aa"}],
+      colors: [{ "name": "Midnight Ink", "hex": "#18202c" }, { "name": "Blush Sand", "hex": "#d3b9aa" }],
       description: 'Clean arched dome design providing generous clamshell opening with internal laptop and cosmetics organization.',
       specs: [
         "Double zipper clamshell perimeter opening",
         "Padded compartment for 13\" MacBook",
         "Hardened base retains elegant dome shape",
         "Dimensions: 28cm x 34cm x 12cm"
-]
+      ]
     },
     {
       id: 'lb-04',
@@ -721,14 +721,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Metro Pick',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Espresso Brown", "hex": "#3b261b"}, {"name": "Graphite", "hex": "#252525"}],
+      colors: [{ "name": "Espresso Brown", "hex": "#3b261b" }, { "name": "Graphite", "hex": "#252525" }],
       description: 'Ultra-slim profile designed to glide through metro stations and city offices with streamlined poise.',
       specs: [
         "Slim 8cm profile prevents bulkiness",
         "Internal key clip and tech sleeves",
         "Breathable leather back padding",
         "Dimensions: 27cm x 35cm x 8cm"
-]
+      ]
     },
     // --- Category: Purse (4 items) ---
     {
@@ -747,14 +747,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Essential',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1563903530908-afdd155d057a?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Honey Saddle", "hex": "#a3663a"}, {"name": "Noir Black", "hex": "#181818"}, {"name": "Blush Rose", "hex": "#c48882"}],
+      colors: [{ "name": "Honey Saddle", "hex": "#a3663a" }, { "name": "Noir Black", "hex": "#181818" }, { "name": "Blush Rose", "hex": "#c48882" }],
       description: 'Handheld fold-over purse with gusseted coin chamber, card slots, and snap brass closure.',
       specs: [
         "6 dedicated card slots + bill sleeve",
         "Expanding coin pocket with snap flap",
         "Fits smoothly into small evening clutches",
         "Dimensions: 11cm x 9cm x 2.5cm"
-]
+      ]
     },
     {
       id: 'lp-02',
@@ -772,14 +772,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Retro Classic',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rich Burgundy", "hex": "#501c25"}, {"name": "Tuscan Ochre", "hex": "#b37b3b"}],
+      colors: [{ "name": "Rich Burgundy", "hex": "#501c25" }, { "name": "Tuscan Ochre", "hex": "#b37b3b" }],
       description: 'Nostalgic brass kiss-lock frame purse that opens wide with a satisfying tactile click.',
       specs: [
         "Solid brass double kiss-lock clasp",
         "Dual interior split compartments",
         "Ultra-soft tumbling leather finish",
         "Dimensions: 13cm x 10cm x 3.5cm"
-]
+      ]
     },
     {
       id: 'lp-03',
@@ -797,14 +797,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Classic Black", "hex": "#171717"}, {"name": "Navy Blue", "hex": "#1f2a3c"}],
+      colors: [{ "name": "Classic Black", "hex": "#171717" }, { "name": "Navy Blue", "hex": "#1f2a3c" }],
       description: 'Full-size continental purse with 12 card slots, full-length bill chambers, and central zipped coin hold.',
       specs: [
         "12 card slots + 3 currency slots",
         "Central zip divider pocket",
         "Scratch-resistant Saffiano finish",
         "Dimensions: 19.5cm x 10.5cm x 2.5cm"
-]
+      ]
     },
     {
       id: 'lp-04',
@@ -822,14 +822,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Bespoke Cut',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9c603b"}, {"name": "Forest Green", "hex": "#233d2a"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9c603b" }, { "name": "Forest Green", "hex": "#233d2a" }],
       description: 'Compact tri-fold envelope purse with hand-stitched borders and burnished beeswax edges.',
       specs: [
         "Triple folded accordion chamber",
         "Beeswax hand-burnished edge coating",
         "Polished solid brass front stud",
         "Dimensions: 11.5cm x 8.5cm x 2.5cm"
-]
+      ]
     },
 
     // ==========================================
@@ -852,14 +852,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Travel Must',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rustic Tan", "hex": "#8c5332"}, {"name": "Matte Black", "hex": "#1a1a1a"}],
+      colors: [{ "name": "Rustic Tan", "hex": "#8c5332" }, { "name": "Matte Black", "hex": "#1a1a1a" }],
       description: 'Heavy-duty waterproof leather toiletry kit lined in wipeable antibacterial nylon with brass wire-frame opening.',
       specs: [
         "Wire-frame mouth stays wide open on counter",
         "Wipe-clean waterproof internal lining",
         "Heavy-duty Japanese YKK brass zipper",
         "Dimensions: 25cm x 13cm x 12cm"
-]
+      ]
     },
     {
       id: 'et-02',
@@ -877,14 +877,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Smart Travel',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Dark Walnut", "hex": "#3d2817"}, {"name": "Saddle Brown", "hex": "#7f4625"}],
+      colors: [{ "name": "Dark Walnut", "hex": "#3d2817" }, { "name": "Saddle Brown", "hex": "#7f4625" }],
       description: 'Tri-fold hanging kit that unrolls on bathroom hooks or hotel racks, featuring 4 clear and mesh compartments.',
       specs: [
         "Built-in solid brass hanging hook",
         "3 distinct zippered organizer chambers",
         "Heavy buckle strap secures tight roll",
         "Dimensions (unrolled): 62cm x 25cm"
-]
+      ]
     },
     {
       id: 'et-03',
@@ -902,14 +902,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Jet Black", "hex": "#151515"}, {"name": "Cognac", "hex": "#8c5332"}],
+      colors: [{ "name": "Jet Black", "hex": "#151515" }, { "name": "Cognac", "hex": "#8c5332" }],
       description: 'Two independent zip chambers to keep dry grooming tools and wet liquid bottles separated safely.',
       specs: [
         "Double tier partitioned storage",
         "Bottom chamber for razor and toothbrushes",
         "Side leather carry grip handle",
         "Dimensions: 26cm x 14cm x 13cm"
-]
+      ]
     },
     {
       id: 'et-04',
@@ -927,14 +927,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Slim Carry',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Tobacco Tan", "hex": "#9c603b"}, {"name": "Deep Forest", "hex": "#273a2b"}],
+      colors: [{ "name": "Tobacco Tan", "hex": "#9c603b" }, { "name": "Deep Forest", "hex": "#273a2b" }],
       description: 'Slim profile flat toilet pouch designed to slip flat into briefcase or overnight carry-on luggage effortlessly.',
       specs: [
         "Packs flat at just 3.5cm depth",
         "Leak-proof sealed internal seams",
         "Solid brass pull tab and wrist strap",
         "Dimensions: 24cm x 16cm x 4cm"
-]
+      ]
     },
     // --- Category: Sunglass holder (4 items) ---
     {
@@ -953,14 +953,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Everyday Pick',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Saddle Tan", "hex": "#8c5332"}, {"name": "Noir Black", "hex": "#161616"}, {"name": "British Tan", "hex": "#a3663a"}],
+      colors: [{ "name": "Saddle Tan", "hex": "#8c5332" }, { "name": "Noir Black", "hex": "#161616" }, { "name": "British Tan", "hex": "#a3663a" }],
       description: 'Hard-shell molded leather case with internal nose-bridge support pillar to protect sunglasses against crushes.',
       specs: [
         "Internal wooden bridge support column",
         "Lined with plush microfiber to prevent scratches",
         "Magnetic brass snap stud front",
         "Dimensions: 17cm x 7.5cm x 4.5cm"
-]
+      ]
     },
     {
       id: 'es-02',
@@ -978,14 +978,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Ingenious Design',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Mocha Brown", "hex": "#4a3221"}, {"name": "Caramel", "hex": "#9c603b"}],
+      colors: [{ "name": "Mocha Brown", "hex": "#4a3221" }, { "name": "Caramel", "hex": "#9c603b" }],
       description: 'Triangular prismatic glasses case that folds completely flat to slip into pockets when glasses are worn.',
       specs: [
         "Collapses flat to 1cm thickness when empty",
         "Rigid triangular prism when opened",
         "Concealed magnetic latching flaps",
         "Dimensions: 16cm x 7cm x 6.5cm"
-]
+      ]
     },
     {
       id: 'es-03',
@@ -1003,14 +1003,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '21% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac & Brass", "hex": "#8c5332"}, {"name": "Black & Gunmetal", "hex": "#1e1e1e"}],
+      colors: [{ "name": "Cognac & Brass", "hex": "#8c5332" }, { "name": "Black & Gunmetal", "hex": "#1e1e1e" }],
       description: 'Hand-braided supple leather strap with adjustable silicone loop anchors and solid brass hardware sliders.',
       specs: [
         "Universal silicone grip loops fit all arm sizes",
         "Slide brass bead for snug fit adjustment",
         "Total drop length: 42cm",
         "Lightweight all-day comfort"
-]
+      ]
     },
     {
       id: 'es-04',
@@ -1028,14 +1028,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Minimalist',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Vintage Tan", "hex": "#9e532b"}, {"name": "Olive Drab", "hex": "#3d4b3c"}],
+      colors: [{ "name": "Vintage Tan", "hex": "#9e532b" }, { "name": "Olive Drab", "hex": "#3d4b3c" }],
       description: 'Ultra-slim open-top slip case lined with cleaning microfiber, perfectly sized for shirts and breast pockets.',
       specs: [
         "Direct squeeze-open flex frame top",
         "Double-layered protection with zero bulk",
         "Edge-burnished vegetable tanned leather",
         "Dimensions: 17cm x 8cm x 0.8cm"
-]
+      ]
     },
     // --- Category: Airpod cover (4 items) ---
     {
@@ -1054,14 +1054,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '24% OFF • Bestseller',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Tan", "hex": "#8c5332"}, {"name": "Noir Black", "hex": "#191919"}, {"name": "Racing Green", "hex": "#134e3a"}],
+      colors: [{ "name": "Cognac Tan", "hex": "#8c5332" }, { "name": "Noir Black", "hex": "#191919" }, { "name": "Racing Green", "hex": "#134e3a" }],
       description: 'Precision-cut molded leather armor with cutout for Lightning/USB-C charging and LED indicator light.',
       specs: [
         "Compatible with AirPods Pro 1, 2 & Gen 3",
         "Solid brass spring carabiner clip included",
         "Wireless charging compatible",
         "Full 360-degree shock protection"
-]
+      ]
     },
     {
       id: 'ea-02',
@@ -1079,14 +1079,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Precision Fit',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#a3663a"}, {"name": "Dark Walnut", "hex": "#422e1e"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#a3663a" }, { "name": "Dark Walnut", "hex": "#422e1e" }],
       description: 'Seamless two-piece hard shell wrapped in authentic Italian leather that ages to a golden luster.',
       specs: [
         "Form-fitted rigid polycarbonate core wrapped in hide",
         "Exposed pairing button cutout",
         "Brass D-ring for belt loop or bag tether",
         "Dimensions: 6.5cm x 5cm x 2.5cm"
-]
+      ]
     },
     {
       id: 'ea-03',
@@ -1104,14 +1104,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '21% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Bordeaux Wine", "hex": "#541926"}, {"name": "Graphite", "hex": "#222222"}],
+      colors: [{ "name": "Bordeaux Wine", "hex": "#541926" }, { "name": "Graphite", "hex": "#222222" }],
       description: 'Petite leather pouch with magnetic front flap and an included leather lanyard to wear around neck or wrist.',
       specs: [
         "Includes 40cm matching leather neck cord",
         "Magnetic snap closure for one-handed opening",
         "Protects against scratches and accidental drops",
         "Universal fit for earbuds and small items"
-]
+      ]
     },
     {
       id: 'ea-04',
@@ -1129,14 +1129,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Signature Stud',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Midnight Blue", "hex": "#1b2738"}, {"name": "Tan Ochre", "hex": "#9c603b"}],
+      colors: [{ "name": "Midnight Blue", "hex": "#1b2738" }, { "name": "Tan Ochre", "hex": "#9c603b" }],
       description: 'Hand-stitched leather case featuring solid antique brass stud fastener and blind-debossed De Degree stamp.',
       specs: [
         "Antiqued solid brass stud closure",
         "Laser-calibrated charging port alignment",
         "Compatible with MagSafe wireless pads",
         "Dimensions: 6.8cm x 5.2cm x 2.6cm"
-]
+      ]
     },
     // --- Category: Headphone hanger (4 items) ---
     {
@@ -1155,14 +1155,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Studio Pick',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Walnut & Tan", "hex": "#8c5332"}, {"name": "Black & Ash", "hex": "#181818"}],
+      colors: [{ "name": "Walnut & Tan", "hex": "#8c5332" }, { "name": "Black & Ash", "hex": "#181818" }],
       description: 'Curved solid American walnut arch wrapped in thick bridle leather pad to preserve headphone headband foam.',
       specs: [
         "Leather padded cradle prevents headband indentation",
         "Weighted solid metal anti-tip base",
         "Integrated cord catch notch at rear",
         "Dimensions: 28cm high x 14cm base"
-]
+      ]
     },
     {
       id: 'eh-02',
@@ -1180,14 +1180,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Space Saver',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Vintage Brass & Tan", "hex": "#9c603b"}, {"name": "Black Metal & Noir", "hex": "#1d1d1d"}],
+      colors: [{ "name": "Vintage Brass & Tan", "hex": "#9c603b" }, { "name": "Black Metal & Noir", "hex": "#1d1d1d" }],
       description: 'Screw clamp that mounts to any desktop edge (up to 4.5cm thick) with a wide leather sling to hang headphones.',
       specs: [
         "Clamps to desks 1cm to 4.5cm thick without tools",
         "Wide 5cm curved leather resting band",
         "Silicone rubber non-marring clamp feet",
         "360-degree rotating arm swivel"
-]
+      ]
     },
     {
       id: 'eh-03',
@@ -1205,14 +1205,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '24% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Chestnut Tan", "hex": "#7d4727"}, {"name": "Dark Chocolate", "hex": "#39241b"}],
+      colors: [{ "name": "Chestnut Tan", "hex": "#7d4727" }, { "name": "Dark Chocolate", "hex": "#39241b" }],
       description: 'Minimalist wall fixture made of solid brass dowel encased in looped heavy bridle leather with brass screw covers.',
       specs: [
         "Includes heavy-duty drywall anchor & brass screw",
         "Supports studio headphones up to 3kg",
         "Burnished and hand-beveled edges",
         "Wall projection: 9cm"
-]
+      ]
     },
     {
       id: 'eh-04',
@@ -1230,14 +1230,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Cable Organizer',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Tan", "hex": "#8c5332"}, {"name": "Midnight Black", "hex": "#1a1a1a"}],
+      colors: [{ "name": "Cognac Tan", "hex": "#8c5332" }, { "name": "Midnight Black", "hex": "#1a1a1a" }],
       description: 'Smart leather strap with brass snap button to hang headphones to backpacks or keep headphone cables untangled.',
       specs: [
         "Dual brass snaps for loose or tight loop",
         "Tethers headphones safely to bag straps",
         "Set of 2 organizing wraps included",
         "Dimensions: 16cm x 3cm flat"
-]
+      ]
     },
     // --- Category: Notebook cover (4 items) ---
     {
@@ -1256,14 +1256,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Bestseller',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rustic Brown", "hex": "#704225"}, {"name": "Vintage Tan", "hex": "#9c603b"}, {"name": "Charcoal Black", "hex": "#202020"}],
+      colors: [{ "name": "Rustic Brown", "hex": "#704225" }, { "name": "Vintage Tan", "hex": "#9c603b" }, { "name": "Charcoal Black", "hex": "#202020" }],
       description: 'Refillable A5 journal jacket with built-in leather pen loop, card slots, and bookmark ribbon.',
       specs: [
         "Fits standard A5 notebooks (Moleskine, Leuchtturm1917)",
         "Integrated leather pen loop holds pens up to 14mm",
         "Interior card slot & document flap",
         "Dimensions: 22.5cm x 16cm closed"
-]
+      ]
     },
     {
       id: 'en-02',
@@ -1281,14 +1281,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Boardroom Ready',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Espresso Noir", "hex": "#2a1e17"}, {"name": "Cognac Saddle", "hex": "#8c5332"}],
+      colors: [{ "name": "Espresso Noir", "hex": "#2a1e17" }, { "name": "Cognac Saddle", "hex": "#8c5332" }],
       description: 'Substantial portfolio cover engineered for legal notepads and B5 books with an elasticated pen slot and card pockets.',
       specs: [
         "Accommodates top-bound or side-bound B5 pads",
         "Solid metal magnetic clasp tongue",
         "Dual business card pockets and receipt vault",
         "Dimensions: 27cm x 20cm closed"
-]
+      ]
     },
     {
       id: 'en-03',
@@ -1306,14 +1306,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9e532b"}, {"name": "Dark Forest", "hex": "#253b2a"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9e532b" }, { "name": "Dark Forest", "hex": "#253b2a" }],
       description: 'Compact pocket cover designed for 3.5x5.5 inch Field Notes with elastic band spine supporting 3 notebooks.',
       specs: [
         "Multi-cord spine accommodates up to 3 pocket notebooks",
         "Includes 3 blank 48-page fountain-pen friendly inserts",
         "Front slip pocket for tickets and cash",
         "Dimensions: 15cm x 10cm"
-]
+      ]
     },
     {
       id: 'en-04',
@@ -1331,14 +1331,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Artisan Craft',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Chestnut Saddle", "hex": "#7d4727"}, {"name": "Onyx Black", "hex": "#181818"}],
+      colors: [{ "name": "Chestnut Saddle", "hex": "#7d4727" }, { "name": "Onyx Black", "hex": "#181818" }],
       description: 'Substantial heavyweight A4 leather shield with full wrap strap and antique brass peg closure.',
       specs: [
         "Fits all standard A4 sketchpads & pads",
         "Traditional wrap-around leather lace and brass peg",
         "Hand-burnished edges with organic beeswax",
         "Dimensions: 32cm x 23.5cm"
-]
+      ]
     },
     // --- Category: File Folder cover (4 items) ---
     {
@@ -1357,14 +1357,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '21% OFF • Executive',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Dark Chestnut", "hex": "#6b3c22"}, {"name": "Black Obsidian", "hex": "#1a1a1a"}],
+      colors: [{ "name": "Dark Chestnut", "hex": "#6b3c22" }, { "name": "Black Obsidian", "hex": "#1a1a1a" }],
       description: 'A rigid-back document envelope with brass stud latch designed to keep A4 contracts and certificates uncreased.',
       specs: [
         "Fits up to 100 sheets of A4 / US Letter paper",
         "Reinforced backing prevents bent document corners",
         "Solid brass stud button fastening",
         "Dimensions: 33cm x 24.5cm x 2cm"
-]
+      ]
     },
     {
       id: 'ef-02',
@@ -1382,14 +1382,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Vintage Archive',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Tan Ochre", "hex": "#9c603b"}, {"name": "Warm Umber", "hex": "#4a3221"}],
+      colors: [{ "name": "Tan Ochre", "hex": "#9c603b" }, { "name": "Warm Umber", "hex": "#4a3221" }],
       description: 'Nostalgic legal envelope featuring leather washer string tie closure and expandable accordioned gussets.',
       specs: [
         "Traditional dual washer-and-cord wrap lock",
         "Expandable 4cm gusset for hefty legal briefs",
         "Hand-stamped serial numbering option",
         "Dimensions: 34cm x 25cm x 4cm"
-]
+      ]
     },
     {
       id: 'ef-03',
@@ -1407,14 +1407,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '21% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Oxford Navy", "hex": "#1d293d"}, {"name": "Jet Black", "hex": "#151515"}],
+      colors: [{ "name": "Oxford Navy", "hex": "#1d293d" }, { "name": "Jet Black", "hex": "#151515" }],
       description: 'Full perimeter brass zipper folder with tablet pocket, notepad insert slot, pen loop, and card organizers.',
       specs: [
         "Perimeter Japanese YKK brass zipper for 100% security",
         "Interior sleeve fits 12.9-inch iPad or tablet",
         "Includes De Degree 50-page ruled executive pad",
         "Dimensions: 35cm x 26cm x 3cm"
-]
+      ]
     },
     {
       id: 'ef-04',
@@ -1432,14 +1432,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Master Tailored',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Saddle", "hex": "#8c5332"}, {"name": "Burgundy", "hex": "#4e1b29"}],
+      colors: [{ "name": "Cognac Saddle", "hex": "#8c5332" }, { "name": "Burgundy", "hex": "#4e1b29" }],
       description: 'Three distinct internal accordion compartments to segregate confidential reports, invoices, and receipts.',
       specs: [
         "3 separate expanding document dividers",
         "Concealed magnetic lock under front flap",
         "Suede lined interior walls",
         "Dimensions: 33.5cm x 24.5cm x 3.5cm"
-]
+      ]
     },
     // --- Category: Planner cover (4 items) ---
     {
@@ -1458,14 +1458,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Productivity',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9c603b"}, {"name": "Forest Green", "hex": "#1b4d3e"}, {"name": "Noir", "hex": "#171717"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9c603b" }, { "name": "Forest Green", "hex": "#1b4d3e" }, { "name": "Noir", "hex": "#171717" }],
       description: 'Designed with interlocking dual pen-loop closure (\'butterfly stopper\') that locks the planner shut when a pen is inserted.',
       specs: [
         "Dual interlocking butterfly pen loops lock planner",
         "Dual ribbon bookmarks with leather charms",
         "Multiple interior card & sticky note slots",
         "Fits Hobonichi Cousin & A5 Daily Planners"
-]
+      ]
     },
     {
       id: 'epl-02',
@@ -1483,14 +1483,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '6-Ring Binder',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Saddle Brown", "hex": "#7f4625"}, {"name": "Midnight Ink", "hex": "#1a2332"}],
+      colors: [{ "name": "Saddle Brown", "hex": "#7f4625" }, { "name": "Midnight Ink", "hex": "#1a2332" }],
       description: 'Classic Personal-size 6-ring binder featuring genuine German Krause nickel-plated mechanisms and brass snap closure.',
       specs: [
         "Precision German Krause 20mm 6-ring mechanism",
         "Full-length rear cash and receipt pocket",
         "Snap button strap with De Degree debossed emblem",
         "Dimensions: 19cm x 13.5cm x 3.5cm"
-]
+      ]
     },
     {
       id: 'epl-03',
@@ -1508,14 +1508,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '21% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Warm Chestnut", "hex": "#844a2b"}, {"name": "Olive Hunter", "hex": "#304033"}],
+      colors: [{ "name": "Warm Chestnut", "hex": "#844a2b" }, { "name": "Olive Hunter", "hex": "#304033" }],
       description: 'Compact slip cover for pocket agendas with stitched card pockets on front and back for quick-access tickets.',
       specs: [
         "Ultra-lightweight pocket profile",
         "Accommodates standard A6 yearly planners",
         "Edge-burnished by hand with natural beeswax",
         "Dimensions: 16cm x 11.5cm"
-]
+      ]
     },
     {
       id: 'epl-04',
@@ -1533,14 +1533,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Signature Luxury',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Jet Noir", "hex": "#151515"}, {"name": "Cognac Saddle", "hex": "#8c5332"}],
+      colors: [{ "name": "Jet Noir", "hex": "#151515" }, { "name": "Cognac Saddle", "hex": "#8c5332" }],
       description: 'Heavy-duty desk organizer folio with lay-flat spine, business card carousel, and magnetic closure flap.',
       specs: [
         "Spine engineered to lie 180 degrees completely flat",
         "Magnetic closure latch with hidden magnets",
         "Full microfiber dust-proof lining",
         "Dimensions: 24cm x 18cm x 3cm"
-]
+      ]
     },
     // --- Category: Book mark (4 items) ---
     {
@@ -1559,14 +1559,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '27% OFF • Set of 3',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac, Olive & Noir", "hex": "#8c5332"}],
+      colors: [{ "name": "Cognac, Olive & Noir", "hex": "#8c5332" }],
       description: 'Set of 3 hand-stitched corner triangle leather bookmarks that slide snugly over the corner of your page.',
       specs: [
         "Set includes 3 artisanal colors (Tan, Green, Noir)",
         "Saddle-stitched corners with waxed linen thread",
         "Protects fragile book corners from folding",
         "Dimensions: 5.5cm x 5.5cm each"
-]
+      ]
     },
     {
       id: 'eb-02',
@@ -1584,14 +1584,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Artisan Tassel',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9c603b"}, {"name": "Espresso Noir", "hex": "#251a14"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9c603b" }, { "name": "Espresso Noir", "hex": "#251a14" }],
       description: 'Slender full-grain leather bookmark ribbon finished with a solid brass eyelet and hand-cut leather fringe tassel.',
       specs: [
         "Gold foil De Degree insignia debossed along body",
         "Hand-cut suede tassel drape",
         "Won't warp book spines or stretch binding",
         "Length: 21cm x 2.8cm wide"
-]
+      ]
     },
     {
       id: 'eb-03',
@@ -1609,14 +1609,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '26% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Saddle Brown", "hex": "#7f4625"}, {"name": "Hunter Green", "hex": "#1b4d3e"}],
+      colors: [{ "name": "Saddle Brown", "hex": "#7f4625" }, { "name": "Hunter Green", "hex": "#1b4d3e" }],
       description: 'Dual leather flaps embedded with neodymium magnets that clip securely onto both sides of your reading page.',
       specs: [
         "Neodymium magnetic hold never falls out of books",
         "Ultra-thin profile preserves page flatness",
         "Hand-burnished perimeter",
         "Dimensions: 8cm x 3cm folded"
-]
+      ]
     },
     {
       id: 'eb-04',
@@ -1634,14 +1634,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Collector Edition',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Vintage Chestnut", "hex": "#6b3c22"}, {"name": "Jet Noir", "hex": "#151515"}],
+      colors: [{ "name": "Vintage Chestnut", "hex": "#6b3c22" }, { "name": "Jet Noir", "hex": "#151515" }],
       description: 'Heavy antique brass spring paper clamp attached to a rich vegetable-tanned leather strip with embossed quotes.',
       specs: [
         "Solid antique cast brass clamp with firm grip",
         "Sturdy 2.5mm bridle leather strip",
         "Dual functional as a money or document clip",
         "Dimensions: 14cm x 2.5cm"
-]
+      ]
     },
 
     // ==========================================
@@ -1664,14 +1664,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF • Daily Icon',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rustic Tan", "hex": "#8c5332"}, {"name": "Charcoal Black", "hex": "#1a1a1a"}],
+      colors: [{ "name": "Rustic Tan", "hex": "#8c5332" }, { "name": "Charcoal Black", "hex": "#1a1a1a" }],
       description: 'Full-flap classic postman silhouette with quick-release push clips behind traditional brass buckles.',
       specs: [
         "Accommodates 15\" MacBook Pro with padded protection",
         "Quick-release magnetic tuck locks behind buckles",
         "Reinforced top grab handle and padded shoulder sling",
         "Dimensions: 39cm x 29cm x 11cm"
-]
+      ]
     },
     {
       id: 'mm-02',
@@ -1689,14 +1689,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Boardroom Class',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Dark Walnut", "hex": "#3d2817"}, {"name": "Midnight Black", "hex": "#151515"}],
+      colors: [{ "name": "Dark Walnut", "hex": "#3d2817" }, { "name": "Midnight Black", "hex": "#151515" }],
       description: 'Structured briefcase-messenger hybrid featuring dual compartments, trolley sleeve, and brass keyed tuck lock.',
       specs: [
         "Solid brass key lock for confidential papers",
         "Luggage trolley sleeve on back exterior",
         "Dedicated organizer for pens, passport, and phone",
         "Dimensions: 41cm x 31cm x 10cm"
-]
+      ]
     },
     {
       id: 'mm-03',
@@ -1714,14 +1714,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '19% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Brown", "hex": "#9c603b"}, {"name": "Slate Grey", "hex": "#2e3338"}],
+      colors: [{ "name": "Caramel Brown", "hex": "#9c603b" }, { "name": "Slate Grey", "hex": "#2e3338" }],
       description: 'Streamlined vertical messenger tailored for urban transit, holding an 11-inch iPad, chargers, and wallet.',
       specs: [
         "Perfect fit for 11\" iPad and Kindle",
         "Front quick-stash zipper pocket under flap",
         "Adjustable heavy cotton webbing shoulder strap",
         "Dimensions: 25cm x 30cm x 8cm"
-]
+      ]
     },
     {
       id: 'mm-04',
@@ -1739,14 +1739,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Heritage Field',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Olive Twill & Saddle", "hex": "#3b4334"}, {"name": "Tan Canvas & Mocha", "hex": "#8a6547"}],
+      colors: [{ "name": "Olive Twill & Saddle", "hex": "#3b4334" }, { "name": "Tan Canvas & Mocha", "hex": "#8a6547" }],
       description: 'Weatherproof waxed canvas body reinforced with heavy oil-tanned leather base and full harness leather strap.',
       specs: [
         "Water-shedding paraffin waxed 22oz twill",
         "Leather reinforced base and corners",
         "Internal dual storm flaps prevent rain ingress",
         "Dimensions: 38cm x 28cm x 12cm"
-]
+      ]
     },
     // --- Category: Backpack (4 items) ---
     {
@@ -1765,14 +1765,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '20% OFF • Top Rated',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Saddle", "hex": "#8c5332"}, {"name": "Espresso Brown", "hex": "#382318"}],
+      colors: [{ "name": "Cognac Saddle", "hex": "#8c5332" }, { "name": "Espresso Brown", "hex": "#382318" }],
       description: 'Rugged dual-pocket rucksack with roll-top expandable capacity, thick padded leather straps, and brass hardware.',
       specs: [
         "28L expandable cargo capacity",
         "Padded compartment for up to 16\" MacBook Pro",
         "Two exterior water bottle / flask pockets",
         "Dimensions: 44cm x 32cm x 16cm"
-]
+      ]
     },
     {
       id: 'mb-02',
@@ -1790,14 +1790,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Tech Executive',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Stealth Black", "hex": "#141414"}, {"name": "Deep Marine", "hex": "#1b2533"}],
+      colors: [{ "name": "Stealth Black", "hex": "#141414" }, { "name": "Deep Marine", "hex": "#1b2533" }],
       description: 'Minimalist architectural silhouette designed with hidden luggage pass-through and 180-degree flat opening for airport TSA.',
       specs: [
         "180-degree lay-flat clamshell TSA opening",
         "Hidden anti-theft passport vault against back",
         "Ergonomic breathable air-mesh leather backing",
         "Dimensions: 42cm x 30cm x 13cm"
-]
+      ]
     },
     {
       id: 'mb-03',
@@ -1815,14 +1815,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '20% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Tobacco Tan", "hex": "#9c603b"}, {"name": "Vintage Charcoal", "hex": "#272727"}],
+      colors: [{ "name": "Tobacco Tan", "hex": "#9c603b" }, { "name": "Vintage Charcoal", "hex": "#272727" }],
       description: 'Classic frontier rucksack crafted from rich pull-up leather that lightens where bent, developing distinct character.',
       specs: [
         "Dual leather cinch cords with heavy buckle flap",
         "Exterior side access zipper directly to laptop sleeve",
         "Hand-stitched reinforcements with copper rivets",
         "Dimensions: 43cm x 31cm x 15cm"
-]
+      ]
     },
     {
       id: 'mb-04',
@@ -1840,14 +1840,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Urban Slim',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Jet Black", "hex": "#161616"}, {"name": "Chestnut", "hex": "#7d4727"}],
+      colors: [{ "name": "Jet Black", "hex": "#161616" }, { "name": "Chestnut", "hex": "#7d4727" }],
       description: 'Sleek 9cm thin profile crafted for minimalists carrying just a laptop, charger, notepad, and daily essentials.',
       specs: [
         "Ultra-thin 9cm profile maintains sleek posture",
         "Water-resistant waterproof zippers throughout",
         "Soft microfiber fleece laptop compartment",
         "Dimensions: 40cm x 29cm x 9cm"
-]
+      ]
     },
     // --- Category: Travel bag (4 items) ---
     {
@@ -1866,14 +1866,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '20% OFF • Travel Icon',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Saddle", "hex": "#8c5332"}, {"name": "Dark Walnut", "hex": "#3d2817"}],
+      colors: [{ "name": "Cognac Saddle", "hex": "#8c5332" }, { "name": "Dark Walnut", "hex": "#3d2817" }],
       description: 'The quintessential gentleman\'s travel holdall, boasting a 45L volume, solid brass hardware, and dedicated shoe garage.',
       specs: [
         "45-liter carry-on compliant flight capacity",
         "Independent exterior shoe compartment",
         "Detachable ergonomic shoulder pad with heavy clips",
         "Dimensions: 52cm x 30cm x 26cm"
-]
+      ]
     },
     {
       id: 'mt-02',
@@ -1891,14 +1891,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Signature Masterpiece',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rich Chestnut", "hex": "#743f21"}, {"name": "Noir Black", "hex": "#151515"}],
+      colors: [{ "name": "Rich Chestnut", "hex": "#743f21" }, { "name": "Noir Black", "hex": "#151515" }],
       description: 'Rigid hinged doctor\'s mouth frame that pops open wide and stays open, giving a full overview of packed attire.',
       specs: [
         "Steel reinforced mouth frame stays open wide",
         "Includes functional solid brass combination lock",
         "Full cotton drill interior with 2 zip vaults",
         "Dimensions: 50cm x 32cm x 25cm"
-]
+      ]
     },
     {
       id: 'mt-03',
@@ -1916,14 +1916,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '20% OFF • Suit Care',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Espresso Brown", "hex": "#352217"}, {"name": "Jet Noir", "hex": "#191919"}],
+      colors: [{ "name": "Espresso Brown", "hex": "#352217" }, { "name": "Jet Noir", "hex": "#191919" }],
       description: '2-in-1 suit carrier: unzips flat into a full garment bag for suits and blazers, then zips into a spacious duffel.',
       specs: [
         "Hangs 2 full suits wrinkle-free inside garment sleeve",
         "Zips into a 48L duffel holding clothes and shoes",
         "Luggage trolley sleeve and detachable sling",
         "Dimensions: 55cm x 32cm x 28cm"
-]
+      ]
     },
     {
       id: 'mt-04',
@@ -1941,14 +1941,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Safari Cut',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Field Khaki & Saddle", "hex": "#8a7b63"}, {"name": "Charcoal Canvas & Black", "hex": "#2c2d2f"}],
+      colors: [{ "name": "Field Khaki & Saddle", "hex": "#8a7b63" }, { "name": "Charcoal Canvas & Black", "hex": "#2c2d2f" }],
       description: 'Military-grade 24oz water-resistant canvas paired with 3mm thick saddle leather strapping and brass bottom studs.',
       specs: [
         "Reinforced full leather cradle base",
         "Waterproof waxed canvas body sheds rain",
         "Solid cast brass hardware throughout",
         "Dimensions: 50cm x 29cm x 24cm"
-]
+      ]
     },
     // --- Category: Wallets (4 items) ---
     {
@@ -1967,14 +1967,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '24% OFF • Bestseller',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Saddle", "hex": "#8c5332"}, {"name": "Noir Black", "hex": "#171717"}, {"name": "Dark Walnut", "hex": "#3d2817"}],
+      colors: [{ "name": "Cognac Saddle", "hex": "#8c5332" }, { "name": "Noir Black", "hex": "#171717" }, { "name": "Dark Walnut", "hex": "#3d2817" }],
       description: 'Timeless horizontal bifold featuring 8 card slots, dual currency dividers, and RFID anti-theft blocking weave.',
       specs: [
         "8 precision credit card slots + 2 hidden pockets",
         "Dual currency divider for rupees and foreign notes",
         "Full RFID signal-blocking interior layer",
         "Dimensions: 11.5cm x 9cm x 1.5cm"
-]
+      ]
     },
     {
       id: 'mw-02',
@@ -1992,14 +1992,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'High Capacity',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Chestnut Tan", "hex": "#7f4625"}, {"name": "Raven Black", "hex": "#191919"}],
+      colors: [{ "name": "Chestnut Tan", "hex": "#7f4625" }, { "name": "Raven Black", "hex": "#191919" }],
       description: 'Generous trifold wallet with clear ID thumb-window, 10 card slots, and an expanding interior coin purse.',
       specs: [
         "10 card slots + clear mesh ID window",
         "Gusseted coin pocket with snap button",
         "Full-length currency vault",
         "Dimensions: 10.5cm x 8.5cm x 2.2cm"
-]
+      ]
     },
     {
       id: 'mw-03',
@@ -2017,14 +2017,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Slim Carry',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1563903530908-afdd155d057a?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9c603b"}, {"name": "Olive Hunter", "hex": "#273a2b"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9c603b" }, { "name": "Olive Hunter", "hex": "#273a2b" }],
       description: 'Only 0.6cm thick when empty: slips invisible into front jeans pockets with quick-draw thumb card slots.',
       specs: [
         "Ultra-thin 6mm empty profile prevents pocket bulge",
         "Thumb notch for instant access to primary card",
         "Center folded bill pouch",
         "Dimensions: 10cm x 7.5cm x 0.6cm"
-]
+      ]
     },
     {
       id: 'mw-04',
@@ -2042,14 +2042,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Total Security',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Midnight Ink", "hex": "#18202c"}, {"name": "Black Noir", "hex": "#141414"}],
+      colors: [{ "name": "Midnight Ink", "hex": "#18202c" }, { "name": "Black Noir", "hex": "#141414" }],
       description: 'Full perimeter brass zipper ensures nothing ever falls out of your wallet during travel or busy commutes.',
       specs: [
         "All-around perimeter Japanese brass zipper",
         "6 card slots + central coin zip partition",
         "Scratch-proof crosshatch Saffiano surface",
         "Dimensions: 11cm x 9.5cm x 2cm"
-]
+      ]
     },
     // --- Category: Bill folder (4 items) ---
     {
@@ -2068,14 +2068,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Executive',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Saddle", "hex": "#8c5332"}, {"name": "Obsidian Black", "hex": "#181818"}],
+      colors: [{ "name": "Cognac Saddle", "hex": "#8c5332" }, { "name": "Obsidian Black", "hex": "#181818" }],
       description: 'Tall breast-pocket billfold engineered to carry unfolded currency notes, cheque books, and airline boarding passes.',
       specs: [
         "Stores flat banknotes without folding",
         "Cheque book jacket and passport compartment",
         "Slips seamlessly into suit jacket breast pockets",
         "Dimensions: 19cm x 9.5cm x 1.2cm"
-]
+      ]
     },
     {
       id: 'mbf-02',
@@ -2093,14 +2093,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Spring Clip',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9c603b"}, {"name": "Walnut Brown", "hex": "#432d1e"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9c603b" }, { "name": "Walnut Brown", "hex": "#432d1e" }],
       description: 'Slim bifold with an integrated solid brass hinged spring clip that clamps paper bills tightly in the spine.',
       specs: [
         "Heavy-duty tensioned brass money clip",
         "6 credit card slots + 2 exterior slip pockets",
         "Beveled and hand-burnished edge coating",
         "Dimensions: 11cm x 8cm x 1cm"
-]
+      ]
     },
     {
       id: 'mbf-03',
@@ -2118,14 +2118,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '21% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1563903530908-afdd155d057a?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Dark Chocolate", "hex": "#372317"}, {"name": "Jet Noir", "hex": "#141414"}],
+      colors: [{ "name": "Dark Chocolate", "hex": "#372317" }, { "name": "Jet Noir", "hex": "#141414" }],
       description: 'Engineered for international businessmen: two separate currency chambers to manage ₹ and $ currency simultaneously.',
       specs: [
         "Dual full-length bill chambers for multiple currencies",
         "8 horizontal card slots + 1 thumb ID slot",
         "RFID protective shielding weave",
         "Dimensions: 18.5cm x 9cm x 1.4cm"
-]
+      ]
     },
     {
       id: 'mbf-04',
@@ -2143,14 +2143,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Artisan Cut',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rustic Tan", "hex": "#9e532b"}, {"name": "Forest Green", "hex": "#1c3826"}],
+      colors: [{ "name": "Rustic Tan", "hex": "#9e532b" }, { "name": "Forest Green", "hex": "#1c3826" }],
       description: 'Flat envelope bill folder secured with solid brass button stud to archive payment vouchers and receipts.',
       specs: [
         "Solid brass stud fastener closure",
         "Single cavernous pocket holds up to 60 notes",
         "Hand-stitched perimeter with waxed thread",
         "Dimensions: 19cm x 10cm x 1cm"
-]
+      ]
     },
     // --- Category: Card holder (4 items) ---
     {
@@ -2169,14 +2169,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '25% OFF • Pocket Icon',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1563903530908-afdd155d057a?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Cognac Saddle", "hex": "#8c5332"}, {"name": "Noir Black", "hex": "#171717"}, {"name": "British Tan", "hex": "#a3663a"}],
+      colors: [{ "name": "Cognac Saddle", "hex": "#8c5332" }, { "name": "Noir Black", "hex": "#171717" }, { "name": "British Tan", "hex": "#a3663a" }],
       description: 'Ultra-compact 5-pocket card sleeve with curved card access slots and center cash pocket, edge-burnished by hand.',
       specs: [
         "4 credit card slots + 1 central folded bill sleeve",
         "RFID signal-blocking lining between layers",
         "Featherlight 28g weight",
         "Dimensions: 10cm x 7cm x 0.4cm"
-]
+      ]
     },
     {
       id: 'mch-02',
@@ -2194,14 +2194,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Holds 40 Cards',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Classic Black", "hex": "#161616"}, {"name": "Navy Blue", "hex": "#1a2538"}],
+      colors: [{ "name": "Classic Black", "hex": "#161616" }, { "name": "Navy Blue", "hex": "#1a2538" }],
       description: 'Fold-over card case with expanding accordion gusset that holds up to 40 visiting cards in pristine shape.',
       specs: [
         "Gusseted main chamber holds 40+ business cards",
         "2 lid slots for received contacts' cards",
         "Magnetic invisible snap closure",
         "Dimensions: 10.5cm x 7.5cm x 1.8cm"
-]
+      ]
     },
     {
       id: 'mch-03',
@@ -2219,14 +2219,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF • Smart Trigger',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9c603b"}, {"name": "Gunmetal & Black", "hex": "#202020"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9c603b" }, { "name": "Gunmetal & Black", "hex": "#202020" }],
       description: 'Patented bottom lever trigger fans out 6 cards in a tiered cascade with one click, wrapped in luxury hide.',
       specs: [
         "One-click ergonomic lever ejects cards in cascade",
         "Rigid aluminum prevents card bending and skimming",
         "External leather wrap adds 2 cards & money clip",
         "Dimensions: 10cm x 6.5cm x 1.5cm"
-]
+      ]
     },
     {
       id: 'mch-04',
@@ -2244,14 +2244,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Office Badge',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Tobacco Brown", "hex": "#7f4625"}, {"name": "Jet Noir", "hex": "#161616"}],
+      colors: [{ "name": "Tobacco Brown", "hex": "#7f4625" }, { "name": "Jet Noir", "hex": "#161616" }],
       description: 'Corporate badge holder with transparent clear window for ID, 2 back card slots, and detachable leather neck cord.',
       specs: [
         "Clear scratch-resistant acrylic ID window",
         "2 card slots on reverse for metro / access cards",
         "45cm matching leather lanyard with brass swivel clip",
         "Dimensions: 11cm x 7.5cm"
-]
+      ]
     },
     // --- Category: Belts (4 items) ---
     {
@@ -2270,14 +2270,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '23% OFF • Signature',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Rich Cognac", "hex": "#8c5332"}, {"name": "Noir Black", "hex": "#171717"}, {"name": "Dark Walnut", "hex": "#3d2817"}],
+      colors: [{ "name": "Rich Cognac", "hex": "#8c5332" }, { "name": "Noir Black", "hex": "#171717" }, { "name": "Dark Walnut", "hex": "#3d2817" }],
       description: 'Cut from 3.8mm single-piece full-grain bridle leather with beveled hand-waxed edges and solid forged brass roller buckle.',
       specs: [
         "100% single-piece leather (zero bonded cardboard)",
         "Solid cast brass buckle with antique finish",
         "Width: 35mm (standard dress and casual loop size)",
         "Available sizes: 30\" to 44\" waist"
-]
+      ]
     },
     {
       id: 'mbelt-02',
@@ -2295,14 +2295,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Black & Brown',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Reversible Black / Cognac", "hex": "#1a1a1a"}],
+      colors: [{ "name": "Reversible Black / Cognac", "hex": "#1a1a1a" }],
       description: 'A twistable brass buckle lets you switch between jet black and rich cognac saddle in 1 second for versatile wardrobes.',
       specs: [
         "Patented twist-lock reversible buckle mechanism",
         "Side A: Jet Black • Side B: Cognac Brown",
         "33mm width matches suit trousers and denim",
         "Hand-stitched border reinforcement"
-]
+      ]
     },
     {
       id: 'mbelt-03',
@@ -2320,14 +2320,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '22% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Caramel Tan", "hex": "#9c603b"}, {"name": "Espresso", "hex": "#382318"}],
+      colors: [{ "name": "Caramel Tan", "hex": "#9c603b" }, { "name": "Espresso", "hex": "#382318" }],
       description: 'Artisan plaiting technique that allows the buckle prong to pass through any point for 100% micro-custom waist sizing.',
       specs: [
         "Infinitely adjustable fit with zero fixed punch holes",
         "Hand-woven from 8 strips of full-grain leather",
         "Antiqued brushed silver roller buckle",
         "Width: 34mm"
-]
+      ]
     },
     {
       id: 'mbelt-04',
@@ -2345,14 +2345,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Indestructible',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Raw Saddle Tan", "hex": "#7f4625"}, {"name": "Charcoal Black", "hex": "#1d1d1d"}],
+      colors: [{ "name": "Raw Saddle Tan", "hex": "#7f4625" }, { "name": "Charcoal Black", "hex": "#1d1d1d" }],
       description: 'Ultra-thick 4.5mm bullhide engineered for heavy denim and rugged boots, complete with dual-prong heavy duty buckle.',
       specs: [
         "Unmatched 4.5mm thickness - will outlast decades",
         "Heavy-gauge solid brass double-prong buckle",
         "Width: 40mm (denim & workwear loop standard)",
         "Dual Chicago screws allow buckle replacement"
-]
+      ]
     },
     // --- Category: Wristband (4 items) ---
     {
@@ -2371,14 +2371,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '25% OFF • Men\\\'s Accent',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Antique Brass & Tan", "hex": "#8c5332"}, {"name": "Matte Black & Gunmetal", "hex": "#1a1a1a"}, {"name": "Navy & Silver", "hex": "#192437"}],
+      colors: [{ "name": "Antique Brass & Tan", "hex": "#8c5332" }, { "name": "Matte Black & Gunmetal", "hex": "#1a1a1a" }, { "name": "Navy & Silver", "hex": "#192437" }],
       description: 'Double-wrap leather cord cuff anchored by a solid cast brass nautical anchor hook with hand-tied whipping cord.',
       specs: [
         "Genuine cast brass anchor hook clasp",
         "Double-wrap 40cm cord fits wrist circumference 17-21cm",
         "Water-resistant beeswax treated leather",
         "Subtle and masculine accent with watches"
-]
+      ]
     },
     {
       id: 'mwrist-02',
@@ -2396,14 +2396,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Neodymium Clasp',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Ebony Noir", "hex": "#171717"}, {"name": "Dark Chocolate", "hex": "#3d2817"}],
+      colors: [{ "name": "Ebony Noir", "hex": "#171717" }, { "name": "Dark Chocolate", "hex": "#3d2817" }],
       description: 'Precision neodymium magnetic bayonet clasp in brushed surgical steel with dense 8-strand bolo leather braid.',
       specs: [
         "Precision twist-lock neodymium magnetic clasp",
         "316L stainless steel clasp hardware",
         "Tightly braided round 6mm leather cord",
         "Available in Medium (19cm) & Large (21cm)"
-]
+      ]
     },
     {
       id: 'mwrist-03',
@@ -2421,14 +2421,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: '25% OFF',
       badgeClass: 'badge-gold',
       image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Vintage Saddle", "hex": "#7f4625"}, {"name": "Rider Black", "hex": "#1c1c1c"}],
+      colors: [{ "name": "Vintage Saddle", "hex": "#7f4625" }, { "name": "Rider Black", "hex": "#1c1c1c" }],
       description: 'Bold 30mm wide cuff stamped with subtle geometric borders and secured with twin mini roller buckles.',
       specs: [
         "Solid antique brass twin mini buckles",
         "Supple calfskin lining prevents wrist sweat",
         "Width: 30mm statement cuff",
         "Adjustable from 17cm to 22cm wrist sizes"
-]
+      ]
     },
     {
       id: 'mwrist-04',
@@ -2446,14 +2446,14 @@ document.addEventListener('DOMContentLoaded', () => {
       badge: 'Everyday Minimal',
       badgeClass: 'badge-editorial',
       image: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85',
-      colors: [{"name": "Chestnut Tan", "hex": "#9c603b"}, {"name": "Obsidian Black", "hex": "#161616"}],
+      colors: [{ "name": "Chestnut Tan", "hex": "#9c603b" }, { "name": "Obsidian Black", "hex": "#161616" }],
       description: 'Flat 10mm bridle leather strip with hand-stitched bar tacks and custom solid brass fishhook tension clasp.',
       specs: [
         "Solid brass fishhook tension latch",
         "10mm flat profile wears effortlessly alongside watches",
         "Raw beveled edges burnished with beeswax",
         "Handcrafted in the De Degree leather studio"
-]
+      ]
     }
   ];
 
@@ -2942,7 +2942,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return parsed.filter(item => item && item.id !== 'deg-01');
         }
       }
-    } catch(e) {}
+    } catch (e) { }
     return [];
   };
 
@@ -2956,7 +2956,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return new Set(parsed.filter(id => id !== 'deg-02'));
         }
       }
-    } catch(e) {}
+    } catch (e) { }
     return new Set();
   };
 
@@ -2987,7 +2987,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       }
-    } catch (e) {}
+    } catch (e) { }
 
     try {
       const sheetData = localStorage.getItem('degree_collection_sheet_v4');
@@ -3011,7 +3011,7 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         }
       }
-    } catch (e) {}
+    } catch (e) { }
 
     const DEFAULT_COLLECTION_CATALOG = [
       {
@@ -3137,7 +3137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // PRODUCT CATALOG RENDERING & ATELIER SHOWCASE
   // ==========================================
   const productsGrid = document.getElementById('productsGrid');
-  let refreshProductCardReveals = () => {};
+  let refreshProductCardReveals = () => { };
 
   // ==========================================
   // ATELIER CONTINUOUS STREAM (SEAMLESS INFINITE FLOW)
@@ -4264,7 +4264,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const parsed = JSON.parse(u);
         return !!(parsed && parsed.email);
       }
-    } catch(e) {}
+    } catch (e) { }
     return false;
   };
 
@@ -4348,7 +4348,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return cart.reduce((sum, item) => sum + (parseInt(item.quantity, 10) || 0), 0);
         }
       }
-    } catch(e) {}
+    } catch (e) { }
     return 0;
   };
 
@@ -4367,7 +4367,7 @@ document.addEventListener('DOMContentLoaded', () => {
           return found ? (parseInt(found.quantity, 10) || 0) : 0;
         }
       }
-    } catch(e) {}
+    } catch (e) { }
     return 0;
   };
 
@@ -4434,7 +4434,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const savedProds = JSON.parse(localStorage.getItem('degree_cached_products') || '{}');
       savedProds[item.id] = prodObj;
       localStorage.setItem('degree_cached_products', JSON.stringify(savedProds));
-    } catch (e) {}
+    } catch (e) { }
   };
 
   window.DegreeToggleWishlist = (item) => {
@@ -5007,7 +5007,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const matches = state.products.filter(p => 
+      const matches = state.products.filter(p =>
         p.title.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
         p.leather.toLowerCase().includes(q) ||
@@ -5145,7 +5145,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // MOBILE NAVIGATION DRAWER
+  // MOBILE NAVIGATION DRAWER & HEADER BADGE SYNC
   // ==========================================
   const hamburgerBtn = document.getElementById('hamburgerBtn');
   const mobileNavDrawer = document.getElementById('mobileNavDrawer');
@@ -5165,6 +5165,61 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (hamburgerBtn) {
     hamburgerBtn.addEventListener('click', openMobileNav);
+  }
+
+  // Inject Saved Bags / Wishlist access inside mobile nav drawer since top bar uses clean 4-icon layout
+  if (mobileNavDrawer) {
+    const navContent = mobileNavDrawer.querySelector('.mobile-nav-content');
+    if (navContent && !navContent.querySelector('.mobile-nav-footer')) {
+      const footerEl = document.createElement('div');
+      footerEl.className = 'mobile-nav-footer';
+      footerEl.innerHTML = `
+        <button type="button" class="mobile-nav-wishlist-btn" id="mobileDrawerWishlistBtn" aria-label="Open Saved Bags Wishlist">
+          <span class="mobile-nav-wishlist-label">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+            <span>Saved Bags</span>
+          </span>
+          <span class="mobile-nav-wishlist-badge" id="mobileWishlistCount">0</span>
+        </button>
+      `;
+      navContent.appendChild(footerEl);
+      const mobWishBtn = footerEl.querySelector('#mobileDrawerWishlistBtn');
+      if (mobWishBtn) {
+        mobWishBtn.addEventListener('click', () => {
+          closeMobileNav();
+          const wishBtn = document.getElementById('wishlistTriggerBtn');
+          if (wishBtn) wishBtn.click();
+        });
+      }
+    }
+  }
+
+  // Keep mobile cart badge hidden when 0 (matching clean Mai Soli outline bag) and sync drawer wishlist count
+  const syncMobileHeaderBadges = () => {
+    document.querySelectorAll('#cartCountBadge, #cartTriggerBtn .cart-count-badge').forEach(badge => {
+      if (badge.id === 'wishlistCountBadge' || badge.closest('#wishlistTriggerBtn')) return;
+      const count = parseInt(badge.textContent, 10) || 0;
+      badge.classList.toggle('badge-zero', count <= 0);
+    });
+    const mobWishEl = document.getElementById('mobileWishlistCount');
+    const mainWishBadge = document.getElementById('wishlistCountBadge');
+    if (mobWishEl && mainWishBadge) {
+      mobWishEl.textContent = parseInt(mainWishBadge.textContent, 10) || 0;
+    }
+  };
+  syncMobileHeaderBadges();
+  window.addEventListener('degree:cart-updated', syncMobileHeaderBadges);
+
+  if (typeof MutationObserver !== 'undefined') {
+    ['cartCountBadge', 'wishlistCountBadge'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        const mo = new MutationObserver(syncMobileHeaderBadges);
+        mo.observe(el, { childList: true, characterData: true, subtree: true });
+      }
+    });
   }
 
   // Touch-friendly dropdown toggle for desktop nav when scaled on mobile devices
@@ -5402,7 +5457,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.history.replaceState({}, document.title, cleanUrl || '/');
       }
     }
-  } catch (e) {}
+  } catch (e) { }
 
   // Toggle between Sign In and Create Account views
   toggleAuthLinks.forEach(link => {
@@ -6116,7 +6171,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (pendingRegistration.name && authMod.updateProfile) {
               try {
                 await authMod.updateProfile(fbUser, { displayName: pendingRegistration.name });
-              } catch(pe) {
+              } catch (pe) {
                 console.warn('Profile name notice:', pe);
               }
             }
@@ -6260,7 +6315,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const cachedVIP = localStorage.getItem('degree_vip_user');
       updateVIPUserUI(cachedVIP ? JSON.parse(cachedVIP) : null);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   syncVIPHeaderState();
@@ -6304,7 +6359,7 @@ document.addEventListener('DOMContentLoaded', () => {
               renderWishlist();
             }
           }
-        } catch(e) {}
+        } catch (e) { }
 
         // ব্রাউজারে সেশন সংরক্ষণ
         localStorage.setItem('degree_vip_user', JSON.stringify(userData));
@@ -6770,12 +6825,12 @@ document.addEventListener('DOMContentLoaded', () => {
             ease: 'power3.out',
             transformOrigin: 'center'
           })
-          .from(labelText, {
-            opacity: 0,
-            letterSpacing: '0.45em',
-            duration: 0.7,
-            ease: 'power2.out'
-          }, '-=0.6');
+            .from(labelText, {
+              opacity: 0,
+              letterSpacing: '0.45em',
+              duration: 0.7,
+              ease: 'power2.out'
+            }, '-=0.6');
 
           if (dropCap) {
             tl.from(dropCap, {
@@ -6797,29 +6852,29 @@ document.addEventListener('DOMContentLoaded', () => {
             duration: 1.1,
             ease: 'power3.out'
           }, '-=0.4')
-          .from(slotRight, {
-            xPercent: 80,
-            rotateY: 14,
-            opacity: 0,
-            scale: 0.92,
-            filter: 'blur(6px)',
-            duration: 1.1,
-            ease: 'power3.out'
-          }, '<')
-          .from([prevBtn, nextBtn].filter(Boolean), {
-            opacity: 0,
-            scale: 0.8,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: 'back.out(1.5)'
-          }, '-=0.4')
-          .from(paginationWrap ? paginationWrap.children : [], {
-            opacity: 0,
-            y: 12,
-            stagger: 0.08,
-            duration: 0.5,
-            ease: 'power2.out'
-          }, '-=0.3');
+            .from(slotRight, {
+              xPercent: 80,
+              rotateY: 14,
+              opacity: 0,
+              scale: 0.92,
+              filter: 'blur(6px)',
+              duration: 1.1,
+              ease: 'power3.out'
+            }, '<')
+            .from([prevBtn, nextBtn].filter(Boolean), {
+              opacity: 0,
+              scale: 0.8,
+              duration: 0.5,
+              stagger: 0.1,
+              ease: 'back.out(1.5)'
+            }, '-=0.4')
+            .from(paginationWrap ? paginationWrap.children : [], {
+              opacity: 0,
+              y: 12,
+              stagger: 0.08,
+              duration: 0.5,
+              ease: 'power2.out'
+            }, '-=0.3');
         }
       });
     }
